@@ -7,8 +7,11 @@ const { title, description = 'A step-by-step guide for families navigating an au
 const pageTitle = title === 'Puzzle to Path' ? title : `${title} · Puzzle to Path`;
 const links = [
   ['/#quiz', 'Start here'], ['/guide', 'Roadmap'], ['/guide/az/school-options', 'Schools'],
-  ['/tools', 'Tools'], ['/events', 'Events'], ['/guide/az/hard-days', 'Hard days'], ['/find-help', 'Find help'], ['/glossary', 'Glossary'],
+  ['/tools', 'Tools'], ['/events', 'Events'], ['/our-story', 'Our story'], ['/find-help', 'Find help'], ['/glossary', 'Glossary'],
 ];
+// Highlight the menu item whose address best matches this page.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = links.map(([h]) => h).filter(h => !h.includes('#') && (path === h || path.startsWith(h + '/'))).sort((a, b) => b.length - a.length)[0];
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -26,11 +29,18 @@ const links = [
   <nav class="site">
     <div class="wrap">
       <a class="logo" href="/" aria-label="Puzzle to Path home"><Logo /></a>
-      <div class="links">{links.map(([href, label]) => <a href={href}>{label}</a>)}</div>
-      <a class="pill acct" id="acct" href="/account">Sign in</a>
-      <span class="pill" title="More states coming">Arizona</span>
-      <button class="pill es" id="es" type="button" aria-expanded="false">Español</button>
-      <p id="esn" hidden>La versión en español viene pronto. The Spanish version is coming soon.</p>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu" id="menu">
+        <div class="links">{links.map(([href, label]) => <a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>)}</div>
+        <div class="pills">
+          <a class="pill acct" id="acct" href="/account">Sign in</a>
+          <span class="pill" title="More states coming">Arizona</span>
+          <button class="pill es" id="es" type="button" aria-expanded="false">Español</button>
+        </div>
+        <p id="esn" hidden>La versión en español viene pronto. The Spanish version is coming soon.</p>
+      </div>
     </div>
   </nav>
   <main><slot /></main>
@@ -49,6 +59,13 @@ const links = [
     // Show "My account" in the nav once someone is signed in.
     currentUser().then(u => { if (u) document.getElementById('acct')!.textContent = 'My account'; });
     const Gl: Record<string, string> = G;
+
+    // Mobile menu
+    const burger = document.getElementById('burger')!, menu = document.getElementById('menu')!;
+    const setMenu = (open: boolean) => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+    burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    menu.addEventListener('click', e => { if ((e.target as Element).closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
 
     // Spanish placeholder
     const es = document.getElementById('es')!, esn = document.getElementById('esn')!;
@@ -109,6 +126,15 @@ const links = [
 <style>
   nav.site { position: sticky; top: 0; z-index: 10; background: light-dark(var(--cream), #121830); color: var(--ink); padding: 10px max(5vw, 16px); border-bottom: 1px solid var(--line); }
   nav.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+  .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+  .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .links a[aria-current=page] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--sun); text-underline-offset: 6px; opacity: 1; }
+  .burger { display: none; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; padding: 11px 10px; flex-direction: column; justify-content: space-between; }
+  .burger span { display: block; height: 2.5px; border-radius: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+  .burger[aria-expanded=true] span:nth-child(1) { transform: translateY(8.25px) rotate(45deg); }
+  .burger[aria-expanded=true] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded=true] span:nth-child(3) { transform: translateY(-8.25px) rotate(-45deg); }
+
   .logo { display: flex; align-items: center; text-decoration: none; margin-right: auto; }
   .links { display: flex; flex-wrap: wrap; gap: 2px 16px; font-weight: 700; font-size: 15px; }
   .links a { text-decoration: none; opacity: .9; padding: 6px 0; }
@@ -117,7 +143,15 @@ const links = [
   .acct { background: #2C8C88; color: #fff; text-decoration: none; }
   .es { background: none; color: var(--ink); border: 1.5px solid var(--line); cursor: pointer; min-height: 32px; }
   #esn { flex-basis: 100%; font-size: 14px; color: var(--soft); margin: 0; }
-  @media (max-width: 700px) { nav.site { position: static; } }
-  footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+  @media (max-width: 1080px) {
+    .burger { display: flex; }
+    .menu { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 12px; border-top: 1px solid var(--line); margin-top: 6px; max-height: calc(100vh - 80px); overflow-y: auto; }
+    .menu.open { display: flex; }
+    .links { flex-direction: column; gap: 0; font-size: 18px; }
+    .links a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+    .pills { padding-top: 14px; }
+    .pills .pill { min-height: 40px; display: inline-flex; align-items: center; padding: 6px 16px; font-size: 15px; }
+    #esn { padding-top: 10px; }
+  }  footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
 </style>
