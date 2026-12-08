@@ -2,67 +2,110 @@
 import Base from '../layouts/Base.astro';
 import directory from '../data/az/directory.json';
 
-const cats = ['All', ...new Set(directory.map(d => d.category))];
-const fmt = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+type Entry = (typeof directory)[number];
+const order = ['Diagnosis', 'ABA therapy', 'Family support', 'State program', 'School'];
+const cats = ['All', ...order.filter(c => directory.some(d => d.categories.includes(c)))];
+const regions = [['', 'All of Arizona'], ['phx', 'Phoenix area'], ['tuc', 'Tucson and south'], ['north', 'Northern Arizona'], ['rural', 'Other parts of the state']];
+// Our family's picks first, then alphabetical.
+const list: Entry[] = [...directory].sort((a, b) => Number(!!b.familyPick) - Number(!!a.familyPick) || a.name.localeCompare(b.name));
+const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : list.filter(d => d.categories.includes(c)).length]));
 ---
-<Base title="Find help in Arizona" description="Organizations Arizona families rely on for autism diagnosis, therapy, school and support.">
+<Base title="Find help in Arizona" description="Autism diagnosis providers, ABA therapy, family support and state programs across Arizona.">
   <section class="band">
     <div class="wrap">
       <h1>Find help in Arizona</h1>
-      <p class="lede">Organizations families rely on most. Call ahead to confirm hours, waitlists and insurance.</p>
-      <div class="filters" role="group" aria-label="Filter directory">
-        <input id="q" type="search" placeholder="Search by name, city or service" aria-label="Search the directory" />
-        <div class="cats" id="cats">{cats.map((c, i) => <button class="btn" type="button" data-c={c} aria-pressed={String(i === 0)}>{c}</button>)}</div>
+      <p class="lede">{list.length} places for autism evaluations, ABA therapy and family support, plus the state programs that help pay for them.</p>
+      <div class="learning">
+        <p><b>We're still learning too.</b> This list started with the places our family used and the lists Phoenix Children's publishes for parents. It will grow as more families share who helped them. Waitlists, ages and insurance change often, so call to confirm before you count on anything here.</p>
       </div>
+
+      <div class="filters" role="group" aria-label="Filter directory">
+        <input id="q" type="search" placeholder="Search by name, city or insurance" aria-label="Search the directory" />
+        <label class="f reg">Area
+          <select id="reg">{regions.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+        </label>
+      </div>
+      <div class="cats" id="cats">{cats.map((c, i) => <button class="btn" type="button" data-c={c} aria-pressed={String(i === 0)}>{c} <span class="n">{counts[c]}</span></button>)}</div>
+      <p class="note" id="count" aria-live="polite"></p>
+
       <div class="dir" id="dir">
-        {directory.map(d => (
-          <div class="ent" data-cat={d.category} data-text={`${d.name} ${d.area} ${d.description} ${d.category}`.toLowerCase()}>
-            <span class="tag">{d.category}</span>
+        {list.map(d => (
+          <div class={`ent ${d.familyPick ? 'pick' : ''}`} data-cats={d.categories.join('|')} data-reg={d.regions.join(' ')}
+            data-text={`${d.name} ${d.area} ${d.description} ${d.categories.join(' ')} ${d.insurance} ${d.ages}`.toLowerCase()}>
+            {d.familyPick && <p class="fam">Our family's pick: {d.familyPick}</p>}
+            <p class="tags">{d.categories.map(c => <span class="tag">{c}</span>)}</p>
             <h3>{d.name}</h3>
-            <p class="note">{d.area}</p>
-            <p>{d.description}</p>
-            <p>
-              {d.phone && <span class="ph">{d.phone}</span>}
+            <p class="area">{d.area}</p>
+            {d.description && <p>{d.description}</p>}
+            {(d.ages || d.insurance) && (
+              <dl class="facts">
+                {d.ages && <><dt>Ages</dt><dd>{d.ages}</dd></>}
+                {d.insurance && <><dt>Insurance</dt><dd>{d.insurance}</dd></>}
+              </dl>
+            )}
+            <p class="contact">
+              {d.phone && <a class="ph" href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a>}
               {d.phone && d.website && ' · '}
               {d.website && <a href={d.website}>Website</a>}
             </p>
-            <p class="note">Checked {fmt(d.lastVerified)}</p>
+            {d.source && <p class="src">From {d.source}</p>}
           </div>
         ))}
       </div>
-      <p class="empty" id="none" hidden>Nothing matches yet. Try a different word.</p>
-      <p class="note">Know a place that should be here, or see something out of date? A suggestion form is coming soon.</p>
+      <p class="empty" id="none" hidden>Nothing matches yet. Try another word or area.</p>
+      <p class="note">Know a provider that should be here, or see something out of date? A way to send us suggestions is coming soon. Being listed here isn't an endorsement unless it says it's our family's pick.</p>
     </div>
   </section>
 </Base>
 
 <script>
-  const q = document.getElementById('q') as HTMLInputElement, cats = document.getElementById('cats')!;
-  const items = [...document.querySelectorAll<HTMLElement>('.ent')], none = document.getElementById('none')!;
+  const q = document.getElementById('q') as HTMLInputElement, reg = document.getElementById('reg') as HTMLSelectElement;
+  const cats = document.getElementById('cats')!, none = document.getElementById('none')!, count = document.getElementById('count')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.ent')];
   let cat = 'All';
   const filter = () => {
-    const t = q.value.trim().toLowerCase(); let shown = 0;
+    const t = q.value.trim().toLowerCase(); let n = 0;
     for (const el of items) {
-      const ok = (cat === 'All' || el.dataset.cat === cat) && (!t || el.dataset.text!.includes(t));
-      el.hidden = !ok; if (ok) shown++;
+      const ok = (cat === 'All' || el.dataset.cats!.split('|').includes(cat))
+        && (!reg.value || el.dataset.reg!.split(' ').includes(reg.value))
+        && (!t || el.dataset.text!.includes(t));
+      el.hidden = !ok; if (ok) n++;
     }
-    none.hidden = shown > 0;
+    none.hidden = n > 0;
+    count.textContent = `Showing ${n} of ${items.length}`;
   };
   cats.addEventListener('click', e => {
     const b = (e.target as Element).closest('button'); if (!b) return;
     cat = b.dataset.c!; cats.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); filter();
   });
   q.addEventListener('input', filter);
+  reg.addEventListener('change', filter);
+  filter();
 </script>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
-  .filters input { flex: 1 1 240px; width: auto; }
+  .learning { background: var(--cream); border: 1px solid var(--line); border-left: 6px solid var(--teal); border-radius: 12px; padding: 4px 18px; max-width: 820px; }
+  .learning p { font-size: 16px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 22px 0 12px; }
+  .filters input { flex: 1 1 260px; width: auto; }
+  .reg { flex: 0 1 230px; }
   .cats { display: flex; flex-wrap: wrap; gap: 8px; }
-  .dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
-  .ent { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .cats .n { font-size: 13px; opacity: .7; font-weight: 600; }
+  #count { margin: 12px 0; }
+  .dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+  .ent { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; }
   .ent[hidden] { display: none; }
-  .ent h3 { font-size: 18px; margin-bottom: 4px; }
+  .ent.pick { border: 2px solid var(--teal); background: light-dark(#f1f8f7, #18263a); }
+  .fam { margin: 0 0 10px; font-weight: 800; font-size: 14px; color: var(--teal); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+  .tags .tag { margin: 0; }
+  .ent h3 { font-size: 18px; margin-bottom: 2px; }
   .ent p { font-size: 15px; margin: .3em 0; }
+  .area { color: var(--soft); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; margin: 8px 0; }
+  .facts dt { font-weight: 800; }
+  .facts dd { margin: 0; }
+  .contact { margin-top: auto !important; padding-top: 8px; }
   .ph { white-space: nowrap; font-weight: 700; }
+  .src { font-size: 12px !important; color: var(--soft); }
 </style>
