@@ -1,6 +1,6 @@
 ---
 title: Finding the right school
-description: District, charter, private, therapy-based and ESA options side by side, plus questions for a school tour.
+description: The kinds of school programs available, from district preschool to private and ESA options, plus questions to ask on a school tour.
 section: roadmap
 step: 6
 reviewed: 2026-12-07
