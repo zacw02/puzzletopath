@@ -1,0 +1,52 @@
+---
+// Home page section explaining what a free account gives you.
+const perks = [
+  ['Waitlist tracker', 'Every provider you have called, where you are on the list, and a reminder when it is time to follow up.'],
+  ['Saved events', 'Tap Save on any community event and find it again in your account.'],
+  ['Letter drafts', 'Start an IEP request or insurance appeal now and finish it later, on any device.'],
+];
+---
+<section class="band acct-promo" id="account">
+  <div class="wrap grid">
+    <div>
+      <p class="kicker">Free account</p>
+      <h2>Keep track of it all in one place.</h2>
+      <p class="lede">There's a lot to keep straight after a diagnosis. A free account saves your progress so it's there on your phone and your computer. Only you can see what you save, and you can delete it any time.</p>
+      <div class="acts" id="promoOut">
+        <a class="btn p" href="/account?mode=signup">Create a free account</a>
+        <a class="btn" href="/account">Sign in</a>
+      </div>
+      <div class="acts" id="promoIn" hidden>
+        <a class="btn p" href="/account">Go to your account</a>
+      </div>
+      <p class="note">Everything else on the site, including the guides, quiz, directory and letter templates, works without an account.</p>
+    </div>
+    <ul class="perks">
+      {perks.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { currentUser } from '../scripts/supabase';
+  currentUser().then(u => {
+    if (!u) return;
+    document.getElementById('promoOut')!.hidden = true;
+    document.getElementById('promoIn')!.hidden = false;
+  });
+</script>
+
+<style>
+  .acct-promo { background: var(--card); border-block: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .kicker { font-weight: 800; color: var(--teal); margin: 0 0 6px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 10px; }
+  .acts[hidden] { display: none; }
+  .perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .perks li { background: var(--bg); border: 1px solid var(--line); border-left: 6px solid var(--sun); border-radius: 12px; padding: 14px 18px; }
+  .perks li:nth-child(2) { border-left-color: var(--teal); }
+  .perks li:nth-child(3) { border-left-color: var(--coral); }
+  .perks b { display: block; font-size: 18px; }
+  .perks span { color: var(--soft); font-size: 16px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>

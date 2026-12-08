@@ -9,6 +9,17 @@ const key = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || import.meta.env.PUBLIC_
 
 export const configured = Boolean(url && key);
 
+/** Which sign-in providers are switched on in Supabase (e.g. Google). Cached for the page. */
+let providers: Promise<Record<string, boolean>> | null = null;
+export function enabledProviders(): Promise<Record<string, boolean>> {
+  if (!configured) return Promise.resolve({});
+  providers ??= fetch(`${url}/auth/v1/settings`, { headers: { apikey: key! } })
+    .then(r => (r.ok ? r.json() : {}))
+    .then(j => (j.external ?? {}) as Record<string, boolean>)
+    .catch(() => ({}));
+  return providers;
+}
+
 export const supabase: SupabaseClient | null = configured
   ? createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
