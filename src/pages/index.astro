@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TrailMap from '../components/TrailMap.astro';
 import Quiz from '../components/Quiz.astro';
+import OurStory from '../components/OurStory.astro';
 
 const steps = (await getCollection('guides', g => g.data.state === 'az' && g.data.section === 'roadmap'))
   .sort((a, b) => (a.data.step ?? 0) - (b.data.step ?? 0));
@@ -30,6 +31,8 @@ const chips =["I'm worried about my child", 'Getting evaluated', 'We just got a 
   </header>
 
   <Quiz />
+
+  <OurStory short />
 
   <section class="band">
     <div class="wrap">

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import OurStory from '../components/OurStory.astro';
+---
+<Base title="Our story" description="Why one Arizona family started Puzzle to Path after navigating their son's autism diagnosis.">
+  <OurStory />
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Coming next</h2>
+        <div class="cards">
+          <div class="card"><span class="tag soon">Coming soon</span><h3>Parent reviews of providers and schools</h3><p>Only from verified parents, checked before posting. No provider can pay to rank higher or hide a review.</p></div>
+          <div class="card"><span class="tag soon">Coming soon</span><h3>Family stories</h3><p>Different families, different paths, written by parents and by autistic adults looking back.</p></div>
+          <div class="card"><span class="tag soon">Coming soon</span><h3>Más estados y español</h3><p>A Spanish version, then guides for more states.</p></div>
+        </div>
+      </div>
+      <aside class="nat">
+        <h3>Outside Arizona?</h3>
+        <ul>
+          <li><a href="https://autismsociety.org">Autism Society</a>: national helpline and provider database</li>
+          <li><a href="https://www.autismspeaks.org/tool-kit/100-day-kit-young-children">Autism Speaks 100 Day Kit</a> for families of young children</li>
+          <li><a href="https://www.research.chop.edu/car-autism-roadmap">CHOP Autism Roadmap</a></li>
+          <li><a href="https://www.cdc.gov/ncbddd/actearly">CDC Learn the Signs. Act Early.</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .two .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .nat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .nat h3 { font-size: 18px; }
+  .nat ul { padding-left: 1.1em; margin: 0; }
+  .nat li { margin: .5em 0; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>

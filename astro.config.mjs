@@ -4,4 +4,5 @@ import { defineConfig } from 'astro/config';
 // Change `site` to your real domain once you have one (used for sitemap and canonical links).
 export default defineConfig({
   site: 'https://www.puzzletopath.org',
+  redirects: { '/about': '/our-story' },
 });
