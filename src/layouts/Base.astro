@@ -18,13 +18,14 @@ const links = [
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FCF7EF" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <nav class="site">
     <div class="wrap">
-      <a class="logo" href="/"><Logo />Puzzle to Path</a>
+      <a class="logo" href="/" aria-label="Puzzle to Path home"><Logo /></a>
       <div class="links">{links.map(([href, label]) => <a href={href}>{label}</a>)}</div>
       <span class="pill" title="More states coming">Arizona</span>
       <button class="pill es" id="es" type="button" aria-expanded="false">Español</button>
@@ -101,15 +102,15 @@ const links = [
 </html>
 
 <style>
-  nav.site { position: sticky; top: 0; z-index: 10; background: var(--ind); color: #fff; padding: 10px max(5vw, 16px); }
+  nav.site { position: sticky; top: 0; z-index: 10; background: light-dark(var(--cream), #121830); color: var(--ink); padding: 10px max(5vw, 16px); border-bottom: 1px solid var(--line); }
   nav.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; margin-right: auto; }
+  .logo { display: flex; align-items: center; text-decoration: none; margin-right: auto; }
   .links { display: flex; flex-wrap: wrap; gap: 2px 16px; font-weight: 700; font-size: 15px; }
   .links a { text-decoration: none; opacity: .9; padding: 6px 0; }
   .links a:hover { opacity: 1; text-decoration: underline; }
   .pill { background: var(--sun); color: #1b2240; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 800; border: 0; font-family: inherit; }
-  .es { background: none; color: #fff; border: 1.5px solid rgba(255,255,255,.4); cursor: pointer; min-height: 32px; }
-  #esn { flex-basis: 100%; font-size: 14px; color: #cfd7f2; margin: 0; }
+  .es { background: none; color: var(--ink); border: 1.5px solid var(--line); cursor: pointer; min-height: 32px; }
+  #esn { flex-basis: 100%; font-size: 14px; color: var(--soft); margin: 0; }
   footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
 </style>

@@ -1,13 +1,17 @@
 /* Puzzle to Path — shared styles
-   Colours: deep indigo fields, sky blue support, autism-gold accent on white. Font: Nunito. */
+   Colours from the logo: navy #21334D, teal #2C8C88, gold #F4BE5E, coral #E98972, cream #FCF7EF. Font: Nunito. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #121830);
   --ink: light-dark(#1b2240, #eef1fb);
   --soft: light-dark(#5a6283, #aab3d4);
-  --ind: light-dark(#24305e, #0b1026);
+  --ind: light-dark(#21334D, #0d1526);
   --sky: light-dark(#dbe8f6, #1e2a4d);
-  --sun: #ffc93c;
+  --sun: #F4BE5E;
+  --teal: light-dark(#2C8C88, #5cc1bc);
+  --coral: #E98972;
+  --cream: #FCF7EF;
+  --brand-ink: light-dark(#21334D, #eef1fb);
   --line: light-dark(#e1e6f0, #2a3558);
   --card: light-dark(#f6f8fc, #18203d);
   --warn: light-dark(#fff4d6, #3a3216);

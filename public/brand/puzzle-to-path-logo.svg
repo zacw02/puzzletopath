@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+  <title id="title">Puzzle to Path</title>
+  <desc id="desc">A warm, colorful route mark beside the Puzzle to Path wordmark.</desc>
+  <g transform="translate(24 25)">
+    <rect x="8" y="78" width="68" height="68" rx="20" fill="#2C8C88"/>
+    <rect x="54" y="30" width="68" height="68" rx="20" fill="#F4BE5E"/>
+    <rect x="100" y="72" width="58" height="58" rx="18" fill="#E98972"/>
+    <path d="M29 112h34c9 0 15-6 15-15V70c0-9 6-15 15-15h35" fill="none" stroke="#21334D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m119 43 14 12-14 12" fill="none" stroke="#21334D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="29" cy="112" r="6" fill="#FCF7EF" stroke="#21334D" stroke-width="4"/>
+  </g>
+  <g font-family="Nunito, Avenir Next, Avenir, Arial, sans-serif" font-weight="750" letter-spacing="-2">
+    <text x="218" y="126" font-size="76" fill="#21334D">Puzzle</text>
+    <text x="452" y="126" font-size="56" fill="#2C8C88" font-weight="600" letter-spacing="-1">to</text>
+    <text x="515" y="126" font-size="76" fill="#21334D">Path</text>
+  </g>
+  <text x="222" y="166" font-family="Nunito, Avenir Next, Avenir, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#647486">AUTISM RESOURCES</text>
+</svg>
