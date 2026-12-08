@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map(g => ({ params: { slug: g.id }, props: { g } }));
+}
+
+const { g } = Astro.props;
+const { Content } = await render(g);
+const roadmap = (await getCollection('guides', x => x.data.state === g.data.state && x.data.section === 'roadmap'))
+  .sort((a, b) => (a.data.step ?? 0) - (b.data.step ?? 0));
+const i = roadmap.findIndex(x => x.id === g.id);
+const prev = i > 0 ? roadmap[i - 1] : null;
+const next = i >= 0 && i < roadmap.length - 1 ? roadmap[i + 1] : null;
+const reviewed = g.data.reviewed.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={g.data.title} description={g.data.description}>
+  <article class="band">
+    <div class="narrow">
+      <p class="crumbs"><a href="/guide">Roadmap</a>{g.data.step && <> · Step {g.data.step} of {roadmap.length}</>}</p>
+      <h1>{g.data.title}</h1>
+      <p class="lede">{g.data.description}</p>
+      <div class="prose" data-gl><Content /></div>
+      <p class="note">Last reviewed {reviewed}. Rules change, so confirm with each program before you apply. Tap any underlined term for a definition.</p>
+      {(prev || next) && (
+        <nav class="pager" aria-label="Roadmap steps">
+          {prev ? <a class="btn" href={`/guide/${prev.id}`}>← {prev.data.title}</a> : <span />}
+          {next && <a class="btn p" href={`/guide/${next.id}`}>{next.data.title} →</a>}
+        </nav>
+      )}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .crumbs { font-size: 15px; font-weight: 700; color: var(--soft); }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 36px; }
+</style>

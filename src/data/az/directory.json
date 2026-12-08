@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Raising Special Kids",
+    "category": "Family support",
+    "area": "Phoenix · Tucson · Flagstaff",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "Free parent-to-parent help with special education, IEPs and navigating services.",
+    "phone": "(602) 242-4366",
+    "website": "https://www.raisingspecialkids.org",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Southwest Autism Research & Resource Center (SARRC)",
+    "category": "Therapy",
+    "area": "Phoenix",
+    "regions": ["phx"],
+    "description": "Early intervention, family programs, school-based and vocational services, and resource help.",
+    "phone": "(602) 606-9806",
+    "website": "https://autismcenter.org",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Arizona Autism United",
+    "category": "Diagnosis",
+    "area": "Phoenix · Tucson · Flagstaff",
+    "regions": ["phx", "tuc", "north"],
+    "description": "Diagnostic evaluations from 18 months to adult, plus therapy and family support. Takes AHCCCS, DDD plans and private insurance.",
+    "phone": "(602) 773-5773",
+    "website": "https://azaunited.org",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Arizona Pediatric Assessment Center",
+    "category": "Diagnosis",
+    "area": "Gilbert",
+    "regions": ["phx"],
+    "description": "Developmental and autism assessments for children and teens. Ask about your insurance.",
+    "phone": "(480) 673-1938",
+    "website": "",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Phoenix Children's Autism Program",
+    "category": "Diagnosis",
+    "area": "Statewide",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "Diagnostic evaluations by referral from your pediatrician, plus a downloadable list of testing locations around Arizona.",
+    "phone": "(602) 933-1000",
+    "website": "https://www.phoenixchildrens.org/centers-programs/autism",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Autism Society of Greater Phoenix",
+    "category": "Family support",
+    "area": "Phoenix area",
+    "regions": ["phx"],
+    "description": "Support groups, events and local resource lists.",
+    "phone": "",
+    "website": "https://phxautism.org",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Arizona Autism Coalition",
+    "category": "Family support",
+    "area": "Statewide",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "Statewide advocacy and resource connections.",
+    "phone": "",
+    "website": "https://azautism.org",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Pilot Parents of Southern Arizona",
+    "category": "Family support",
+    "area": "Tucson and southern counties",
+    "regions": ["tuc"],
+    "description": "Parent-to-parent support for families in Pima and other southern Arizona counties.",
+    "phone": "(520) 324-3150",
+    "website": "",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "AzEIP: Arizona Early Intervention Program",
+    "category": "State program",
+    "area": "Statewide",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "Free early intervention for children from birth to 3. Families can refer themselves.",
+    "phone": "(888) 592-0140",
+    "website": "https://des.az.gov/azeip",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Division of Developmental Disabilities (DDD)",
+    "category": "State program",
+    "area": "Statewide",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "Eligibility, support coordination and services for people with developmental disabilities.",
+    "phone": "1-844-770-9500",
+    "website": "https://des.az.gov/ddd",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "AZ FIND / school district Child Find",
+    "category": "School",
+    "area": "Statewide",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "Free developmental screening and evaluation through your local school district.",
+    "phone": "",
+    "website": "https://www.azed.gov/specialeducation/az-find",
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "name": "Empowerment Scholarship Account (ESA)",
+    "category": "School",
+    "area": "Statewide",
+    "regions": ["phx", "tuc", "north", "rural"],
+    "description": "State funds for private school, therapy, tutoring and supplies for students who leave public school.",
+    "phone": "",
+    "website": "https://www.azed.gov/esa",
+    "lastVerified": "2026-12-07"
+  }
+]

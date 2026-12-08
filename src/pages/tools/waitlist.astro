@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+const types = ['Diagnosis', 'Speech', 'OT', 'ABA', 'Feeding', 'School or program', 'Other'];
+---
+<Base title="Waitlist tracker" description="Track every therapy and diagnosis waitlist, its status and when to follow up.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Waitlist tracker</h1>
+      <p class="lede">Being on several waitlists at once is normal. Keep track of who you called and when to follow up. Saved in this browser only.</p>
+      <form class="wl" id="wlf">
+        <label class="f">Provider<input id="w_n" required placeholder="Clinic or doctor" /></label>
+        <label class="f">Type<select id="w_t">{types.map(t => <option>{t}</option>)}</select></label>
+        <label class="f">Date added<input id="w_d" type="date" /></label>
+        <label class="f">Follow up on<input id="w_f" type="date" /></label>
+        <button class="btn p" type="submit">Add to tracker</button>
+      </form>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Provider</th><th>Type</th><th>Added</th><th>Status</th><th>Follow up</th><th></th></tr></thead>
+          <tbody id="wlb"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { store, esc, today, fmtDate } from '../../scripts/util';
+  type Item = { n: string; t: string; d: string; f: string; s: string };
+  const KEY = 'ptp-waitlists-v1', ST = ['Waiting', 'Scheduled', 'Started', 'No longer needed'];
+  let W = store.get<Item[]>(KEY, []);
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const body = document.getElementById('wlb')!;
+  const heads = ['Provider', 'Type', 'Added', 'Status', 'Follow up', ''];
+  const cell = (i: number, html: string) => `<td data-l="${heads[i]}">${html}</td>`;
+  $('w_d').value = today();
+  const draw = () => {
+    const t = today();
+    body.innerHTML = W.length ? W.map((x, i) => '<tr>' +
+      cell(0, `<b>${esc(x.n)}</b>`) + cell(1, esc(x.t)) + cell(2, `<span class="nw">${esc(fmtDate(x.d))}</span>`) +
+      cell(3, `<select data-i="${i}" aria-label="Status for ${esc(x.n)}">${ST.map(s => `<option${s === x.s ? ' selected' : ''}>${s}</option>`).join('')}</select>`) +
+      cell(4, x.f ? (x.f <= t && x.s === 'Waiting' ? `<span class="due">Call ${esc(fmtDate(x.f))}</span>` : `<span class="nw">${esc(fmtDate(x.f))}</span>`) : '') +
+      cell(5, `<button class="btn" type="button" data-del="${i}">Remove</button>`) + '</tr>').join('')
+      : '<tr><td colspan="6" class="empty">No waitlists yet. Add the first one above.</td></tr>';
+  };
+  document.getElementById('wlf')!.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('w_n').value.trim(); if (!n) return;
+    W.push({ n, t: $('w_t').value, d: $('w_d').value || today(), f: $('w_f').value, s: 'Waiting' });
+    store.set(KEY, W); $('w_n').value = ''; $('w_f').value = ''; draw(); $('w_n').focus();
+  });
+  body.addEventListener('change', e => {
+    const el = e.target as HTMLSelectElement; if (el.dataset.i == null) return;
+    W[+el.dataset.i].s = el.value; store.set(KEY, W); draw();
+  });
+  body.addEventListener('click', e => {
+    const i = (e.target as HTMLElement).dataset.del; if (i == null) return;
+    W.splice(+i, 1); store.set(KEY, W); draw();
+  });
+  draw();
+</script>
+
+<style>
+  .wl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  :global(.due) { background: var(--warn); font-weight: 800; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+  :global(.nw) { white-space: nowrap; }
+  #wlb :global(.btn) { min-height: 36px; padding: 4px 12px; font-size: 14px; }
+  #wlb :global(select) { min-height: 38px; padding: 4px 8px; font-size: 15px; }
+</style>

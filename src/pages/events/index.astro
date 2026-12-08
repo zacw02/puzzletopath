@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents, buildDayAZ } from '../../lib/events';
+
+// Drop events that ended before this build. The script below re-checks in the browser.
+const events = await getEvents('az', buildDayAZ());
+const cities = [...new Set(events.map(e => e.data.city))].sort();
+const cats = [...new Set(events.map(e => e.data.category))].sort();
+const hasSamples = events.some(e => e.data.sample);
+---
+<Base title="Community events" description="Autism-friendly events, support groups and workshops around Arizona.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Community events</h1>
+      <p class="lede">Support groups, sensory-friendly outings and workshops for families around Arizona. Know of one we're missing? Let us know.</p>
+      {hasSamples && <p class="sample-note">Events marked <b>Sample</b> only show the layout. Real events replace them before launch.</p>}
+
+      <div class="filters" role="group" aria-label="Filter events">
+        <label class="f city">City
+          <select id="city">
+            <option value="">All cities</option>
+            {cities.map(c => <option>{c}</option>)}
+          </select>
+        </label>
+        <div class="cats" id="cats">
+          <button class="btn" type="button" data-c="" aria-pressed="true">All</button>
+          {cats.map(c => <button class="btn" type="button" data-c={c} aria-pressed="false">{c}</button>)}
+        </div>
+        <label class="toggle"><input type="checkbox" id="sens" /> Sensory-friendly only</label>
+      </div>
+
+      <div class="list" id="list">
+        {events.map(e => <EventCard e={e} />)}
+      </div>
+      <p class="empty" id="none" hidden>No upcoming events match. Try another city or category.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { today } from '../../scripts/util';
+  const items = [...document.querySelectorAll<HTMLElement>('.ev')];
+  const city = document.getElementById('city') as HTMLSelectElement, cats = document.getElementById('cats')!;
+  const sens = document.getElementById('sens') as HTMLInputElement, none = document.getElementById('none')!;
+  let cat = '';
+  // Remember the visitor's city on this device only.
+  try { const saved = localStorage.getItem('ptp-city'); if (saved && [...city.options].some(o => o.value === saved)) city.value = saved; } catch {}
+  const filter = () => {
+    const t = today(); let n = 0;
+    for (const el of items) {
+      const ok = el.dataset.last! >= t && (!city.value || el.dataset.city === city.value) && (!cat || el.dataset.cat === cat) && (!sens.checked || el.dataset.sensory === 'true' || el.dataset.cat === 'Sensory-friendly');
+      el.hidden = !ok; if (ok) n++;
+    }
+    none.hidden = n > 0;
+  };
+  city.addEventListener('change', () => { try { localStorage.setItem('ptp-city', city.value); } catch {} filter(); });
+  sens.addEventListener('change', filter);
+  cats.addEventListener('click', e => {
+    const b = (e.target as Element).closest('button'); if (!b) return;
+    cat = b.dataset.c!; cats.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); filter();
+  });
+  filter();
+</script>
+
+<style>
+  .sample-note { background: var(--warn); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; margin: 22px 0; }
+  .city { flex: 0 1 220px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .toggle input { width: 22px; height: 22px; min-height: 0; accent-color: #24305e; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+</style>

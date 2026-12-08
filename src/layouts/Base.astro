@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+
+interface Props { title: string; description?: string; }
+const { title, description = 'A step-by-step guide for families navigating an autism diagnosis: screening, state programs, insurance, therapy and school.' } = Astro.props;
+const pageTitle = title === 'Puzzle to Path' ? title : `${title} · Puzzle to Path`;
+const links = [
+  ['/#quiz', 'Start here'], ['/guide', 'Roadmap'], ['/guide/az/school-options', 'Schools'],
+  ['/tools', 'Tools'], ['/events', 'Events'], ['/guide/az/hard-days', 'Hard days'], ['/find-help', 'Find help'], ['/glossary', 'Glossary'],
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site">
+    <div class="wrap">
+      <a class="logo" href="/"><Logo />Puzzle to Path</a>
+      <div class="links">{links.map(([href, label]) => <a href={href}>{label}</a>)}</div>
+      <span class="pill" title="More states coming">Arizona</span>
+      <button class="pill es" id="es" type="button" aria-expanded="false">Español</button>
+      <p id="esn" hidden>La versión en español viene pronto. The Spanish version is coming soon.</p>
+    </div>
+  </nav>
+  <main><slot /></main>
+  <footer>
+    <div class="wrap">
+      <p>Puzzle to Path shares general information, not medical or legal advice. Talk with your child's providers about decisions for your family.</p>
+      <p><a href="/about">About</a> · © {new Date().getFullYear()} Puzzle to Path</p>
+    </div>
+  </footer>
+  <div id="pop" role="tooltip" hidden></div>
+
+  <script>
+    import G from '../data/glossary.json';
+    const Gl: Record<string, string> = G;
+
+    // Spanish placeholder
+    const es = document.getElementById('es')!, esn = document.getElementById('esn')!;
+    es.addEventListener('click', () => { esn.hidden = !esn.hidden; es.setAttribute('aria-expanded', String(!esn.hidden)); });
+
+    // Label table cells for the stacked mobile layout
+    for (const c of document.querySelectorAll<HTMLTableCellElement>('.stack td')) {
+      let i = 0, p: Element | null = c;
+      while ((p = p.previousElementSibling)) i += (p as HTMLTableCellElement).colSpan;
+      c.dataset.l = c.closest('table')!.rows[0].cells[i]?.textContent || '';
+    }
+
+    // Underline the first use of each glossary term inside [data-gl] areas
+    const keys = Object.keys(Gl).sort((a, b) => b.length - a.length);
+    const re = new RegExp('(?<![\\w-])(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\w-])', 'g');
+    document.querySelectorAll('[data-gl]').forEach(sec => {
+      const seen = new Set<string>(), nodes: Text[] = [];
+      const w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => n.parentElement!.closest('a,button,h1,h2,h3,h4,.g,label,.nog,th') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      while (w.nextNode()) nodes.push(w.currentNode as Text);
+      nodes.forEach(n => {
+        const t = n.nodeValue || ''; let m: RegExpExecArray | null, last = 0, frag: DocumentFragment | null = null;
+        re.lastIndex = 0;
+        while ((m = re.exec(t))) {
+          if (seen.has(m[1])) continue;
+          seen.add(m[1]); frag ??= document.createDocumentFragment();
+          frag.append(t.slice(last, m.index));
+          const s = document.createElement('span');
+          s.className = 'g'; s.tabIndex = 0; s.dataset.t = m[1]; s.textContent = m[1]; s.setAttribute('role', 'button');
+          frag.append(s); last = m.index + m[1].length;
+        }
+        if (frag) { frag.append(t.slice(last)); n.replaceWith(frag); }
+      });
+    });
+
+    const pop = document.getElementById('pop')!; let cur: HTMLElement | null = null;
+    const show = (el: HTMLElement) => {
+      cur = el; pop.innerHTML = '';
+      const b = document.createElement('b'); b.textContent = el.dataset.t!;
+      pop.append(b, document.createTextNode(Gl[el.dataset.t!])); pop.hidden = false;
+      const r = el.getBoundingClientRect(), pw = Math.min(300, innerWidth - 24);
+      pop.style.maxWidth = pw + 'px';
+      pop.style.left = Math.max(12, Math.min(r.left + scrollX, scrollX + innerWidth - pw - 12)) + 'px';
+      pop.style.top = r.bottom + scrollY + 8 + 'px';
+    };
+    const hide = () => { pop.hidden = true; cur = null; };
+    const term = (e: Event) => (e.target as Element).closest?.('.g') as HTMLElement | null;
+    document.addEventListener('mouseover', e => { const g = term(e); if (g) show(g); });
+    document.addEventListener('mouseout', e => { if (term(e)) hide(); });
+    document.addEventListener('focusin', e => { const g = term(e); g ? show(g) : hide(); });
+    document.addEventListener('click', e => { const g = term(e); if (g) { cur === g && !pop.hidden ? hide() : show(g); } else hide(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  </script>
+</body>
+</html>
+
+<style>
+  nav.site { position: sticky; top: 0; z-index: 10; background: var(--ind); color: #fff; padding: 10px max(5vw, 16px); }
+  nav.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; margin-right: auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 2px 16px; font-weight: 700; font-size: 15px; }
+  .links a { text-decoration: none; opacity: .9; padding: 6px 0; }
+  .links a:hover { opacity: 1; text-decoration: underline; }
+  .pill { background: var(--sun); color: #1b2240; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 800; border: 0; font-family: inherit; }
+  .es { background: none; color: #fff; border: 1.5px solid rgba(255,255,255,.4); cursor: pointer; min-height: 32px; }
+  #esn { flex-basis: 100%; font-size: 14px; color: #cfd7f2; margin: 0; }
+  footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+</style>

@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import { type Ev, isoDay, lastDay, dayLabel, whenLabel } from '../lib/events';
+
+interface Props { e: Ev; }
+const { e } = Astro.props;
+const { Content } = await render(e);
+const d = e.data;
+const mapLink = d.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address)}` : '';
+---
+<article class="ev" data-city={d.city} data-cat={d.category} data-sensory={String(d.sensoryFriendly)} data-last={lastDay(e)} data-first={isoDay(d.date)}>
+  <div class="cal" aria-hidden="true">
+    <span>{dayLabel(d.date, { month: 'short' })}</span>
+    <b>{dayLabel(d.date, { day: 'numeric' })}</b>
+  </div>
+  <div class="body">
+    <p class="tags">
+      <span class="tag">{d.category}</span>
+      {d.sensoryFriendly && d.category !== 'Sensory-friendly' && <span class="tag">Sensory-friendly</span>}
+      {d.sample && <span class="tag soon">Sample</span>}
+    </p>
+    <h3>{d.title}</h3>
+    <p class="when">{whenLabel(e)}</p>
+    <p class="where">
+      <b>{d.city}</b>{d.venue && <> · {d.venue}</>}
+      {mapLink && <> · <a href={mapLink}>Map</a></>}
+    </p>
+    <div class="desc"><Content /></div>
+    <p class="meta">
+      <span>{d.cost}</span>
+      {d.ages && <span>Ages {d.ages}</span>}
+    </p>
+    <p class="acts">
+      {d.link && <a class="btn p" href={d.link}>Details and sign-up</a>}
+      <a class="btn" href={`/events/${e.id}.ics`} download>Add to calendar</a>
+    </p>
+  </div>
+</article>
+
+<script>
+  // Hide events that ended since the last build.
+  import { today } from '../scripts/util';
+  const t = today();
+  document.querySelectorAll<HTMLElement>('.ev').forEach(el => { if (el.dataset.last! < t) el.hidden = true; });
+</script>
+
+<style>
+  .ev { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .ev[hidden] { display: none; }
+  .cal { background: var(--ind); color: #fff; border-radius: 12px; text-align: center; padding: 8px 4px; align-self: start; }
+  .cal span { display: block; font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--sun); }
+  .cal b { display: block; font-size: 28px; line-height: 1.1; }
+  h3 { font-size: 20px; margin: 4px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  .tags .tag { margin: 0; }
+  .when { font-weight: 700; margin: .2em 0; }
+  .where, .meta { font-size: 15px; color: var(--soft); margin: .2em 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .desc :global(p) { font-size: 16px; margin: .5em 0; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  @media (max-width: 480px) { .ev { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 14px; } .cal b { font-size: 22px; } }
+</style>

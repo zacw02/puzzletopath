@@ -1,0 +1,8 @@
+[
+  { "name": "AzEIP", "who": "Children from birth to 3 with delays or a qualifying condition", "gives": "Free early intervention at home, with a service coordinator and an IFSP", "start": "(888) 592-0140 or online referral at des.az.gov/azeip" },
+  { "name": "DDD", "who": "Arizona residents with autism or another qualifying developmental disability", "gives": "A support coordinator plus services like respite and habilitation", "start": "1-844-770-9500, or email the application to DDDAPPLY@azdes.gov" },
+  { "name": "AHCCCS", "who": "Families who meet Medicaid income rules", "gives": "Health coverage, including autism diagnosis and therapies", "start": "Apply at healthearizonaplus.gov" },
+  { "name": "ALTCS", "who": "DDD members who meet medical and financial criteria", "gives": "Long-term care coverage that pays for many DDD services", "start": "Ask your DDD support coordinator; it's a separate application" },
+  { "name": "School district (IEP)", "who": "Children 3 to 21 who qualify for special education", "gives": "Free preschool special education, therapy at school, an IEP", "start": "Call your district's Child Find or preschool office" },
+  { "name": "ESA", "who": "Arizona students who leave public school", "gives": "State funds for private school, therapy, tutoring and supplies", "start": "Apply at azed.gov/esa" }
+]

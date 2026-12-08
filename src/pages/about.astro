@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About" description="Why Puzzle to Path exists, and what's coming next.">
+  <section class="band story">
+    <div class="wrap two">
+      <div>
+        <span class="draft">Draft, rewrite in your own words</span>
+        <h1>Why this exists</h1>
+        <p>This past year our son was diagnosed with autism. We spent months working out insurance, state programs, where to get evaluated and which therapies to try. Today he's in preschool, doing speech and OT, and we're touring schools. Every step meant starting the search from scratch.</p>
+        <p>The puzzle was never our son. It was the system around him. Puzzle to Path is the guide we wish we'd had: one place, in plain language, from one parent to another. We're starting with Arizona and adding more states over time.</p>
+      </div>
+      <div class="nat">
+        <h3>Outside Arizona?</h3>
+        <ul>
+          <li><a href="https://autismsociety.org">Autism Society</a>: national helpline and provider database</li>
+          <li><a href="https://www.autismspeaks.org/tool-kit/100-day-kit-young-children">Autism Speaks 100 Day Kit</a> for families of young children</li>
+          <li><a href="https://www.research.chop.edu/car-autism-roadmap">CHOP Autism Roadmap</a></li>
+          <li><a href="https://www.cdc.gov/ncbddd/actearly">CDC Learn the Signs. Act Early.</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Coming next</h2>
+      <div class="cards">
+        <div class="card"><span class="tag soon">Coming soon</span><h3>Parent reviews of providers and schools</h3><p>Only from verified parents, checked before posting. No provider can pay to rank higher or hide a review.</p></div>
+        <div class="card"><span class="tag soon">Coming soon</span><h3>Family stories</h3><p>Different families, different paths, written by parents and by autistic adults looking back.</p></div>
+        <div class="card"><span class="tag soon">Coming soon</span><h3>Más estados y español</h3><p>A Spanish version, then guides for more states.</p></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .story { background: var(--ind); color: #fff; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .story p { color: #d7def5; font-size: 18px; }
+  .draft { display: inline-block; font-size: 13px; font-weight: 800; background: var(--sun); color: #1b2240; border-radius: 99px; padding: 2px 10px; margin-bottom: 12px; }
+  .nat { background: rgba(255,255,255,.08); border-radius: 16px; padding: 22px; }
+  .nat h3 { color: var(--sun); font-size: 18px; }
+  .nat ul { padding-left: 1.1em; margin: 0; }
+  .nat li { margin: .5em 0; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>

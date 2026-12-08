@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TrailMap from '../components/TrailMap.astro';
+import Quiz from '../components/Quiz.astro';
+
+const steps = (await getCollection('guides', g => g.data.state === 'az' && g.data.section === 'roadmap'))
+  .sort((a, b) => (a.data.step ?? 0) - (b.data.step ?? 0));
+import EventCard from '../components/EventCard.astro';
+import { getEvents, buildDayAZ } from '../lib/events';
+const upcoming = (await getEvents('az', buildDayAZ())).slice(0, 4);
+const chips =["I'm worried about my child", 'Getting evaluated', 'We just got a diagnosis', 'Paying for care', 'Choosing therapies', 'Finding a school'];
+---
+<Base title="Puzzle to Path">
+  <header class="hero band">
+    <div class="wrap">
+      <div>
+        <h1>The system is a puzzle. <em>Your kid isn't.</em></h1>
+        <p>Diagnosis, state programs, insurance, therapy and school, laid out step by step in plain language. Written by a parent who just went through it. We're starting with Arizona.</p>
+        <div class="start">
+          <b>Start where you are</b>
+          <div class="chips">
+            <a class="q" href="#quiz">Get your personal plan in 1 minute</a>
+            {steps.map((s, i) => <a href={`/guide/${s.id}`}><span>{i + 1}</span>{chips[i] ?? s.data.title}</a>)}
+          </div>
+        </div>
+      </div>
+      <TrailMap />
+    </div>
+  </header>
+
+  <Quiz />
+
+  <section class="band">
+    <div class="wrap">
+      <h2>The roadmap</h2>
+      <p class="lede">Six stops. Most families don't go through them neatly in order. Join wherever you are.</p>
+      <div class="cards">
+        {steps.map((s, i) => (
+          <a class="card" href={`/guide/${s.id}`}><span class="tag">Step {i + 1}</span><h3>{s.data.title}</h3><p>{s.data.description}</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {upcoming.length > 0 && (
+    <section class="band alt">
+      <div class="wrap">
+        <div class="head"><h2>Coming up around Arizona</h2><a class="btn" href="/events">All events</a></div>
+        <div class="evs">{upcoming.map(e => <EventCard e={e} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Tools that do the paperwork with you</h2>
+      <div class="cards">
+        <a class="card" href="/tools/letters"><h3>Letter templates</h3><p>IEP evaluation request, insurance appeal, DDD call script.</p></a>
+        <a class="card" href="/tools/waitlist"><h3>Waitlist tracker</h3><p>Who you called, and when to follow up.</p></a>
+        <a class="card" href="/tools/checklist"><h3>After-diagnosis checklist</h3><p>Ten things to do in the first month.</p></a>
+        <a class="card" href="/guide/az/records-binder"><h3>Records binder</h3><p>The eight tabs that keep everything in one place.</p></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--ind); color: #fff; padding-top: clamp(28px, 4vw, 56px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .hero em { font-style: normal; color: var(--sun); }
+  .hero p { color: #cfd7f2; font-size: 19px; }
+  .start { margin-top: 22px; }
+  .start b { display: block; margin-bottom: 10px; font-size: 15px; color: var(--sun); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.28); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .chips a:hover, .chips a.q { background: var(--sun); color: #1b2240; border-color: var(--sun); }
+  .chips span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sun); color: #1b2240; font-size: 13px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; margin-top: 16px; }
+  @media (max-width: 800px) { .hero .wrap { grid-template-columns: 1fr; } .hero :global(.map) { order: -1; } }
+</style>

@@ -1,0 +1,90 @@
+---
+// "What applies to us?" — four questions, a personal list of next steps. Runs entirely in the browser.
+const Q = [
+  { name: 'age', legend: 'How old is your child?', opts: [['u3', 'Under 3'], ['p', '3 to 5'], ['s', '6 or older']], def: 'p' },
+  { name: 'dx', legend: 'Do they have an autism diagnosis?', opts: [['no', 'Not yet'], ['wait', 'On a waitlist'], ['yes', 'Yes']], def: 'yes' },
+  { name: 'ins', legend: 'What health coverage does your child have?', opts: [['ahcccs', 'AHCCCS'], ['priv', 'Private'], ['both', 'Both'], ['none', 'None or not sure']], def: 'priv' },
+  { name: 'reg', legend: 'Where in Arizona?', opts: [['phx', 'Phoenix area'], ['tuc', 'Tucson and south'], ['north', 'Northern Arizona'], ['rural', 'Somewhere else']], def: 'phx' },
+];
+---
+<section class="band alt" id="quiz">
+  <div class="wrap quiz">
+    <div>
+      <h2>What applies to us?</h2>
+      <p class="lede">Answer four quick questions for a short list of next steps for your family. Nothing you pick leaves your browser.</p>
+      <form class="qs" id="qf">
+        {Q.map(q => (
+          <fieldset>
+            <legend>{q.legend}</legend>
+            <div class="seg">
+              {q.opts.map(([v, l]) => (
+                <>
+                  <input type="radio" name={q.name} id={`${q.name}-${v}`} value={v} checked={v === q.def} />
+                  <label for={`${q.name}-${v}`}>{l}</label>
+                </>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </form>
+    </div>
+    <div class="plan" aria-live="polite"><h3>Your next steps</h3><ol id="plan"></ol></div>
+  </div>
+</section>
+
+<script>
+  type Step = [string, string];
+  const regionTip: Record<string, string> = {
+    phx: 'Raising Special Kids, SARRC and Arizona Autism United are all in the Phoenix area.',
+    tuc: "Pilot Parents of Southern Arizona and Raising Special Kids' Tucson office are good first calls.",
+    north: 'Raising Special Kids and Arizona Autism United both have Flagstaff offices.',
+    rural: 'Raising Special Kids serves families statewide, including rural and tribal communities.',
+  };
+  function build(age: string, dx: string, ins: string, reg: string): Step[] {
+    const s: Step[] = [];
+    if (dx !== 'yes') {
+      if (age === 'u3') s.push(['Refer your child to AzEIP.', 'It\'s free and doesn\'t need a diagnosis. Call (888) 592-0140 or refer online. <a href="/guide/az/noticing-signs">More on step 1</a>']);
+      else if (age === 'p') s.push(['Ask your school district for a preschool evaluation.', 'Child Find screening is free. Put the request in writing with the <a href="/tools/letters">IEP request letter</a>.']);
+      else s.push(["Ask your child's school for a special education evaluation.", 'Put it in writing with the <a href="/tools/letters">IEP request letter</a>.']);
+      s.push([dx === 'wait' ? 'Get on a second or third diagnostic waitlist.' : 'Ask your pediatrician for a referral for a diagnostic evaluation.', 'Waits are long, so more than one list is normal. Track them in the <a href="/tools/waitlist">waitlist tracker</a>.']);
+    } else {
+      if (age === 'u3') s.push(['Ask your AzEIP service coordinator about DDD.', 'Once your child is eligible for AzEIP, DDD eligibility can be decided too.']);
+      else if (age === 'p') s.push(['Apply to DDD.', 'Between ages 3 and 6, an autism diagnosis qualifies. Call 1-844-770-9500 and use the <a href="/tools/letters#ddd">call script</a>.']);
+      else s.push(['Apply to DDD.', 'From age 6, eligibility also looks at significant limitations in daily life. Gather school and medical records first. Call 1-844-770-9500.']);
+      s.push(['Ask about ALTCS.', "It's a separate application, and it funds many DDD services."]);
+      s.push(['Ask for written therapy recommendations.', "The diagnosing provider's recommendations help with insurance approvals."]);
+    }
+    if (ins === 'ahcccs' || ins === 'both') s.push(['Call your AHCCCS health plan.', 'Ask for its list of autism diagnosing and treating providers. Medically necessary therapies are covered.']);
+    if (ins === 'priv' || ins === 'both') s.push(["Get your plan's autism benefit in writing.", 'Ask about age or dollar limits and prior authorization, and ask HR if the plan is self-funded. <a href="/guide/az/paying-for-care">More on paying</a>']);
+    if (ins === 'none') s.push(['See if your child qualifies for AHCCCS.', "Apply at healthearizonaplus.gov. Many children qualify even when parents don't."]);
+    if (age !== 'u3') s.push([age === 'p' ? 'Compare preschool options.' : 'Compare school options.', '<a href="/guide/az/school-options">See them side by side</a>, and prep with the <a href="/guide/az/iep-meetings">IEP meeting guide</a>.']);
+    s.push(['Talk to another parent.', regionTip[reg] + ' <a href="/find-help">Find help</a>']);
+    s.push(['Start your records binder.', '<a href="/guide/az/records-binder">What to keep</a>']);
+    return s;
+  }
+  const form = document.getElementById('qf') as HTMLFormElement, out = document.getElementById('plan')!;
+  const draw = () => {
+    const f = new FormData(form);
+    // Step text is written above, never from user input, so it is safe to insert as HTML.
+    out.innerHTML = build(...(['age', 'dx', 'ins', 'reg'].map(k => String(f.get(k))) as [string, string, string, string]))
+      .map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join('');
+  };
+  form.addEventListener('change', draw); draw();
+</script>
+
+<style>
+  .quiz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); }
+  .qs { display: grid; gap: 18px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 800; margin-bottom: 8px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg label { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--bg); font-weight: 700; font-size: 15px; cursor: pointer; }
+  .seg input:checked + label { background: var(--ind); color: #fff; border-color: var(--ind); }
+  .seg input:focus-visible + label { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .plan { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 2.5vw, 28px); }
+  .plan ol { margin: 0; padding-left: 1.3em; }
+  .plan :global(li) { margin: .7em 0; }
+  .plan :global(li b) { display: block; }
+  @media (max-width: 800px) { .quiz { grid-template-columns: 1fr; } }
+</style>

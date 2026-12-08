@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+const items = [
+  'Get copies of the diagnostic report (keep several)',
+  'Start a records binder',
+  'Call a parent support organization',
+  'Ask the diagnosing provider for written therapy recommendations',
+  'Apply to DDD (Division of Developmental Disabilities)',
+  'Ask DDD about the ALTCS application',
+  'Call your insurance and ask for the autism benefit in writing',
+  'Get on waitlists for speech, OT or other therapies',
+  'Contact your school district about an evaluation or IEP',
+  'Find one thing for you, too: a support group, a friend, a break',
+];
+---
+<Base title="After-diagnosis checklist" description="Ten things to do in the first month after an autism diagnosis.">
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h1>Your after-diagnosis checklist</h1>
+        <p class="lede">Check things off as you go. Your progress stays saved in this browser.</p>
+        <div class="prog"><i id="bar"></i></div>
+        <p class="note" id="cnt"></p>
+        <button class="btn" id="reset" type="button">Clear checklist</button>
+      </div>
+      <ul class="cl" id="cl">
+        {items.map((x, i) => <li><label><input type="checkbox" data-i={i} /><span>{x}</span></label></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { store } from '../../scripts/util';
+  const KEY = 'ptp-checklist-v1';
+  let done = store.get<Record<string, boolean>>(KEY, {});
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('#cl input')];
+  const bar = document.getElementById('bar')!, cnt = document.getElementById('cnt')!;
+  const sync = () => {
+    boxes.forEach(b => (b.checked = !!done[b.dataset.i!]));
+    const n = boxes.filter(b => b.checked).length;
+    bar.style.width = (n / boxes.length) * 100 + '%';
+    cnt.textContent = `${n} of ${boxes.length} done`;
+  };
+  document.getElementById('cl')!.addEventListener('change', e => {
+    const b = e.target as HTMLInputElement; done[b.dataset.i!] = b.checked; store.set(KEY, done); sync();
+  });
+  document.getElementById('reset')!.addEventListener('click', () => { done = {}; store.remove(KEY); sync(); });
+  sync();
+</script>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); }
+  .prog { height: 12px; background: var(--sky); border-radius: 99px; overflow: hidden; margin: 14px 0 6px; }
+  .prog i { display: block; height: 100%; background: var(--sun); width: 0; transition: width .3s; }
+  .cl { list-style: none; margin: 0; padding: 0; }
+  .cl li { border-bottom: 1px solid var(--line); }
+  .cl label { display: flex; gap: 14px; align-items: flex-start; padding: 12px 4px; cursor: pointer; min-height: 44px; }
+  .cl input { width: 22px; height: 22px; min-height: 0; margin-top: 3px; accent-color: #24305e; flex: none; }
+  .cl input:checked + span { color: var(--soft); text-decoration: line-through; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>

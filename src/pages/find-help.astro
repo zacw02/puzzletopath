@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import directory from '../data/az/directory.json';
+
+const cats = ['All', ...new Set(directory.map(d => d.category))];
+const fmt = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+---
+<Base title="Find help in Arizona" description="Organizations Arizona families rely on for autism diagnosis, therapy, school and support.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Find help in Arizona</h1>
+      <p class="lede">Organizations families rely on most. Call ahead to confirm hours, waitlists and insurance.</p>
+      <div class="filters" role="group" aria-label="Filter directory">
+        <input id="q" type="search" placeholder="Search by name, city or service" aria-label="Search the directory" />
+        <div class="cats" id="cats">{cats.map((c, i) => <button class="btn" type="button" data-c={c} aria-pressed={String(i === 0)}>{c}</button>)}</div>
+      </div>
+      <div class="dir" id="dir">
+        {directory.map(d => (
+          <div class="ent" data-cat={d.category} data-text={`${d.name} ${d.area} ${d.description} ${d.category}`.toLowerCase()}>
+            <span class="tag">{d.category}</span>
+            <h3>{d.name}</h3>
+            <p class="note">{d.area}</p>
+            <p>{d.description}</p>
+            <p>
+              {d.phone && <span class="ph">{d.phone}</span>}
+              {d.phone && d.website && ' · '}
+              {d.website && <a href={d.website}>Website</a>}
+            </p>
+            <p class="note">Checked {fmt(d.lastVerified)}</p>
+          </div>
+        ))}
+      </div>
+      <p class="empty" id="none" hidden>Nothing matches yet. Try a different word.</p>
+      <p class="note">Know a place that should be here, or see something out of date? A suggestion form is coming soon.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement, cats = document.getElementById('cats')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.ent')], none = document.getElementById('none')!;
+  let cat = 'All';
+  const filter = () => {
+    const t = q.value.trim().toLowerCase(); let shown = 0;
+    for (const el of items) {
+      const ok = (cat === 'All' || el.dataset.cat === cat) && (!t || el.dataset.text!.includes(t));
+      el.hidden = !ok; if (ok) shown++;
+    }
+    none.hidden = shown > 0;
+  };
+  cats.addEventListener('click', e => {
+    const b = (e.target as Element).closest('button'); if (!b) return;
+    cat = b.dataset.c!; cats.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); filter();
+  });
+  q.addEventListener('input', filter);
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+  .filters input { flex: 1 1 240px; width: auto; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+  .ent { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .ent[hidden] { display: none; }
+  .ent h3 { font-size: 18px; margin-bottom: 4px; }
+  .ent p { font-size: 15px; margin: .3em 0; }
+  .ph { white-space: nowrap; font-weight: 700; }
+</style>
