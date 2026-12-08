@@ -1,122 +1,1403 @@
 [
-  {
-    "name": "Raising Special Kids",
-    "category": "Family support",
-    "area": "Phoenix · Tucson · Flagstaff",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "Free parent-to-parent help with special education, IEPs and navigating services.",
-    "phone": "(602) 242-4366",
-    "website": "https://www.raisingspecialkids.org",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Southwest Autism Research & Resource Center (SARRC)",
-    "category": "Therapy",
-    "area": "Phoenix",
-    "regions": ["phx"],
-    "description": "Early intervention, family programs, school-based and vocational services, and resource help.",
-    "phone": "(602) 606-9806",
-    "website": "https://autismcenter.org",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Arizona Autism United",
-    "category": "Diagnosis",
-    "area": "Phoenix · Tucson · Flagstaff",
-    "regions": ["phx", "tuc", "north"],
-    "description": "Diagnostic evaluations from 18 months to adult, plus therapy and family support. Takes AHCCCS, DDD plans and private insurance.",
-    "phone": "(602) 773-5773",
-    "website": "https://azaunited.org",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Arizona Pediatric Assessment Center",
-    "category": "Diagnosis",
-    "area": "Gilbert",
-    "regions": ["phx"],
-    "description": "Developmental and autism assessments for children and teens. Ask about your insurance.",
-    "phone": "(480) 673-1938",
-    "website": "",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Phoenix Children's Autism Program",
-    "category": "Diagnosis",
-    "area": "Statewide",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "Diagnostic evaluations by referral from your pediatrician, plus a downloadable list of testing locations around Arizona.",
-    "phone": "(602) 933-1000",
-    "website": "https://www.phoenixchildrens.org/centers-programs/autism",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Autism Society of Greater Phoenix",
-    "category": "Family support",
-    "area": "Phoenix area",
-    "regions": ["phx"],
-    "description": "Support groups, events and local resource lists.",
-    "phone": "",
-    "website": "https://phxautism.org",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Arizona Autism Coalition",
-    "category": "Family support",
-    "area": "Statewide",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "Statewide advocacy and resource connections.",
-    "phone": "",
-    "website": "https://azautism.org",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Pilot Parents of Southern Arizona",
-    "category": "Family support",
-    "area": "Tucson and southern counties",
-    "regions": ["tuc"],
-    "description": "Parent-to-parent support for families in Pima and other southern Arizona counties.",
-    "phone": "(520) 324-3150",
-    "website": "",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "AzEIP: Arizona Early Intervention Program",
-    "category": "State program",
-    "area": "Statewide",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "Free early intervention for children from birth to 3. Families can refer themselves.",
-    "phone": "(888) 592-0140",
-    "website": "https://des.az.gov/azeip",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Division of Developmental Disabilities (DDD)",
-    "category": "State program",
-    "area": "Statewide",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "Eligibility, support coordination and services for people with developmental disabilities.",
-    "phone": "1-844-770-9500",
-    "website": "https://des.az.gov/ddd",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "AZ FIND / school district Child Find",
-    "category": "School",
-    "area": "Statewide",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "Free developmental screening and evaluation through your local school district.",
-    "phone": "",
-    "website": "https://www.azed.gov/specialeducation/az-find",
-    "lastVerified": "2026-12-07"
-  },
-  {
-    "name": "Empowerment Scholarship Account (ESA)",
-    "category": "School",
-    "area": "Statewide",
-    "regions": ["phx", "tuc", "north", "rural"],
-    "description": "State funds for private school, therapy, tutoring and supplies for students who leave public school.",
-    "phone": "",
-    "website": "https://www.azed.gov/esa",
-    "lastVerified": "2026-12-07"
-  }
+ {
+  "name": "Pediatric Developmental Connections",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "Autism and dyslexia evaluations led by a pediatrician, with pediatric therapists in the same office. Clear next steps whether or not your child gets a diagnosis.",
+  "ages": "",
+  "insurance": "",
+  "phone": "(480) 462-3868",
+  "website": "https://www.pdcaz.com",
+  "source": "",
+  "familyPick": "We went here for Nolan's diagnosis.",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Ascend Behavior Partners",
+  "categories": [
+   "ABA therapy",
+   "Diagnosis"
+  ],
+  "area": "Phoenix · Mesa · Scottsdale · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "Play-based ABA for young children, in home and in the community, plus diagnostic evaluations.",
+  "ages": "Young children (ask about ages)",
+  "insurance": "Most commercial and Medicaid plans",
+  "phone": "(480) 757-8090",
+  "website": "https://www.ascendbehavior.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "Nolan did ABA with Ascend and we loved them.",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Raising Special Kids",
+  "categories": [
+   "Family support"
+  ],
+  "area": "Phoenix · Tucson · Flagstaff",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Free parent-to-parent help with special education, IEPs and navigating services.",
+  "ages": "",
+  "insurance": "",
+  "phone": "(602) 242-4366",
+  "website": "https://www.raisingspecialkids.org",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Autism Society of Greater Phoenix",
+  "categories": [
+   "Family support"
+  ],
+  "area": "Phoenix area",
+  "regions": [
+   "phx"
+  ],
+  "description": "Support groups, events and local resource lists.",
+  "ages": "",
+  "insurance": "",
+  "phone": "",
+  "website": "https://phxautism.org",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Arizona Autism Coalition",
+  "categories": [
+   "Family support"
+  ],
+  "area": "Statewide",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Statewide advocacy and resource connections.",
+  "ages": "",
+  "insurance": "",
+  "phone": "",
+  "website": "https://azautism.org",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Pilot Parents of Southern Arizona",
+  "categories": [
+   "Family support"
+  ],
+  "area": "Tucson and southern counties",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Parent-to-parent support for families in Pima and other southern Arizona counties.",
+  "ages": "",
+  "insurance": "",
+  "phone": "(520) 324-3150",
+  "website": "",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "AzEIP: Arizona Early Intervention Program",
+  "categories": [
+   "State program"
+  ],
+  "area": "Statewide",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Free early intervention for children from birth to 3. Families can refer themselves.",
+  "ages": "",
+  "insurance": "",
+  "phone": "(888) 592-0140",
+  "website": "https://des.az.gov/azeip",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Division of Developmental Disabilities (DDD)",
+  "categories": [
+   "State program"
+  ],
+  "area": "Statewide",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Eligibility, support coordination and services for people with developmental disabilities.",
+  "ages": "",
+  "insurance": "",
+  "phone": "1-844-770-9500",
+  "website": "https://des.az.gov/ddd",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "AZ FIND / school district Child Find",
+  "categories": [
+   "School"
+  ],
+  "area": "Statewide",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Free developmental screening and evaluation through your local school district.",
+  "ages": "",
+  "insurance": "",
+  "phone": "",
+  "website": "https://www.azed.gov/specialeducation/az-find",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Empowerment Scholarship Account (ESA)",
+  "categories": [
+   "School"
+  ],
+  "area": "Statewide",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "State funds for private school, therapy, tutoring and supplies for students who leave public school.",
+  "ages": "",
+  "insurance": "",
+  "phone": "",
+  "website": "https://www.azed.gov/esa",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Southwest Autism Research & Resource Center (SARRC)",
+  "categories": [
+   "Diagnosis",
+   "ABA therapy",
+   "Family support"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Early intervention, ABA, family programs, school and vocational services, and diagnostic evaluations.",
+  "ages": "18 months to 21 years",
+  "insurance": "AZ Complete Health, DDD/ALTCS, UnitedHealthcare",
+  "phone": "(602) 606-9806",
+  "website": "https://autismcenter.org",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Arizona Autism United",
+  "categories": [
+   "Diagnosis",
+   "ABA therapy"
+  ],
+  "area": "Phoenix · Chandler · Mesa · Avondale · Tucson · Flagstaff",
+  "regions": [
+   "phx",
+   "tuc",
+   "north"
+  ],
+  "description": "Diagnostic evaluations for all ages, plus ABA, speech and occupational therapy and family support.",
+  "ages": "All ages",
+  "insurance": "AHCCCS and DDD plans, private insurance, self-pay",
+  "phone": "(602) 773-5773",
+  "website": "https://azaunited.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Axis for Autism",
+  "categories": [
+   "Diagnosis",
+   "ABA therapy"
+  ],
+  "area": "Phoenix · Glendale · Litchfield Park · Mesa · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "Diagnostic evaluations and ABA therapy.",
+  "ages": "18 months to adult",
+  "insurance": "Most Medicaid plans, some commercial",
+  "phone": "(602) 888-8882",
+  "website": "https://www.axisforautism.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Young Mind Center",
+  "categories": [
+   "Diagnosis",
+   "ABA therapy"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Autism evaluations and therapy for young children.",
+  "ages": "18 months to 6 years",
+  "insurance": "BCBS, United, Cigna, Aetna, ComPsych",
+  "phone": "(602) 237-6653",
+  "website": "https://youngmindcenter.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Developmental & Educational Psychological Services (DEPS)",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "Autism evaluations for young children.",
+  "ages": "1 to 5 years",
+  "insurance": "Most insurance plans",
+  "phone": "(480) 659-5563",
+  "website": "https://depsteam.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Hopebridge Autism Therapy Centers",
+  "categories": [
+   "Diagnosis",
+   "ABA therapy"
+  ],
+  "area": "Many Valley locations · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "Center-based ABA with speech and occupational therapy, plus diagnostic evaluations.",
+  "ages": "15 months to 12 years",
+  "insurance": "AHCCCS and private (not Tricare or Aetna)",
+  "phone": "(855) 324-0885",
+  "website": "https://www.hopebridge.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Action Behavior Centers",
+  "categories": [
+   "Diagnosis",
+   "ABA therapy"
+  ],
+  "area": "Multiple Valley locations",
+  "regions": [
+   "phx"
+  ],
+  "description": "Center-based ABA for young children, plus diagnostic evaluations.",
+  "ages": "18 months to 6 years",
+  "insurance": "Private insurance",
+  "phone": "(480) 847-2677",
+  "website": "https://www.actionbehavior.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Phoenix Children's Autism Program",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Diagnostic evaluations by referral from your pediatrician. Developmental pediatricians see younger children; psychologists see ages 4 to 6.",
+  "ages": "Birth to 6 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 933-1000",
+  "website": "https://www.phoenixchildrens.org/centers-programs/autism",
+  "source": "",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Arizona Pediatric Assessment Center",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Gilbert",
+  "regions": [
+   "phx"
+  ],
+  "description": "Developmental and autism assessments, plus academic evaluations and independent educational evaluations (IEEs).",
+  "ages": "2 to 23 years",
+  "insurance": "Private pay",
+  "phone": "(480) 673-1938",
+  "website": "https://azassessment.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Banner Children's Specialists Developmental Clinic",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "Developmental evaluations, including autism.",
+  "ages": "Birth to 12 years",
+  "insurance": "Most major insurance",
+  "phone": "(480) 827-5540",
+  "website": "https://www.bannerhealth.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Cortica",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "Autism evaluations for toddlers.",
+  "ages": "Toddlers (ask about ages)",
+  "insurance": "Aetna, BCBS, Mercy Care, UHC/Optum",
+  "phone": "(480) 443-0050",
+  "website": "https://www.corticacare.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Psychological Pathways",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Phoenix · Glendale · Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "Psychological evaluations, including autism.",
+  "ages": "Birth to 18 years",
+  "insurance": "AHCCCS, Medicare, VA",
+  "phone": "(844) 385-3747",
+  "website": "https://psychologyaz.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Serin Center",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Peoria · Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "Autism evaluations for children and adults.",
+  "ages": "3 years to adult",
+  "insurance": "Out-of-network",
+  "phone": "(623) 824-5041",
+  "website": "https://serincenter.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Southwest Human Development: Children's Developmental Center",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Developmental evaluations for young children.",
+  "ages": "Birth to 5 years",
+  "insurance": "AHCCCS, Mercy Care",
+  "phone": "(602) 266-8402",
+  "website": "https://www.swhd.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Kemper & Associates Neuropsychological Services",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Litchfield Park",
+  "regions": [
+   "phx"
+  ],
+  "description": "Neuropsychological evaluations, including autism.",
+  "ages": "6 to 12 years",
+  "insurance": "Several major plans (not AHCCCS or Mercy Care)",
+  "phone": "(623) 312-3713",
+  "website": "https://kemperneuropsychservices.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "As You Are (virtual testing)",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Online, statewide",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Virtual autism evaluations for young children.",
+  "ages": "16 months to 10 years",
+  "insurance": "Tricare West, Aetna",
+  "phone": "",
+  "website": "https://asyouare.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Easter Seals Blake Foundation",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Casa Grande · Sierra Vista · Yuma",
+  "regions": [
+   "tuc",
+   "rural"
+  ],
+  "description": "Evaluation, diagnosis and treatment. Casa Grande (520) 723-4429, Sierra Vista (520) 452-9784.",
+  "ages": "Birth to 24 years",
+  "insurance": "Ask about your plan; Yuma takes Banner University Care and AHCCCS",
+  "phone": "(928) 276-9225",
+  "website": "https://blakearizona.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "A-Z Neuropsychology",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Neuropsychological and autism evaluations.",
+  "ages": "12 months and up",
+  "insurance": "Ask about your plan",
+  "phone": "(520) 441-4006",
+  "website": "https://azneuropsychology.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Banner Diamond Children's Medical Center",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Developmental and autism evaluations.",
+  "ages": "",
+  "insurance": "Most major insurance",
+  "phone": "(520) 694-5437",
+  "website": "https://www.bannerhealth.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Children's Clinic",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Evaluations for children with special health care needs.",
+  "ages": "3 to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(520) 324-5437",
+  "website": "https://childrensclinics.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Integrative Developmental Pediatrics",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Developmental pediatrics and autism evaluations.",
+  "ages": "3 to 21 years",
+  "insurance": "Aetna, BCBS, Tricare, Mercy Care, UHCCP and several Medicaid plans",
+  "phone": "(520) 247-0405",
+  "website": "https://holisticspecialkids.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Tucson Alliance for Autism",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Autism evaluations.",
+  "ages": "3 to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(520) 319-5857",
+  "website": "https://tucsonallianceforautism.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Tucson Neuropsychology Associates",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Neuropsychological evaluations for children and adults.",
+  "ages": "Children and adults",
+  "insurance": "Private pay; HSA/FSA accepted",
+  "phone": "(520) 404-7553",
+  "website": "https://drbeldotti.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Northern Arizona Healthcare Children's Health Center",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Flagstaff",
+  "regions": [
+   "north"
+  ],
+  "description": "Developmental and autism evaluations.",
+  "ages": "Birth to 18 years",
+  "insurance": "AHCCCS, BCBS, Health Choice",
+  "phone": "(928) 773-2054",
+  "website": "https://www.nahealth.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "The Guidance Center",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Flagstaff",
+  "regions": [
+   "north"
+  ],
+  "description": "Behavioral health and evaluations for children.",
+  "ages": "Birth to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(928) 527-1899",
+  "website": "https://tgcaz.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Wellness PSI (Sherri Gallagher, Ph.D.)",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Flagstaff",
+  "regions": [
+   "north"
+  ],
+  "description": "Psychological evaluations, including autism.",
+  "ages": "Children to young adults",
+  "insurance": "Private pay only",
+  "phone": "(928) 421-8985",
+  "website": "https://wellnesspsi.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Child and Family Support Services",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Prescott Valley",
+  "regions": [
+   "north"
+  ],
+  "description": "Evaluations and behavioral health for children.",
+  "ages": "Birth to 18 years",
+  "insurance": "AHCCCS; ask about others",
+  "phone": "(928) 775-2500",
+  "website": "https://cfss.com",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Horizon Health and Wellness",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Globe",
+  "regions": [
+   "rural"
+  ],
+  "description": "Behavioral health and evaluations for all ages.",
+  "ages": "All ages",
+  "insurance": "AHCCCS, BCBS, Health Choice",
+  "phone": "(833) 431-4449",
+  "website": "https://hhwaz.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Regional Center for Border Health",
+  "categories": [
+   "Diagnosis"
+  ],
+  "area": "Somerton",
+  "regions": [
+   "rural"
+  ],
+  "description": "Autism evaluations in the Yuma area.",
+  "ages": "3 years to adult",
+  "insurance": "AHCCCS, AZ Complete Health; ask about others",
+  "phone": "(928) 627-1219",
+  "website": "https://centercsn-autism.org",
+  "source": "Phoenix Children's autism testing list (July 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "A Brighter Avenue",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Gilbert · Chandler · Queen Creek · Maricopa · Phoenix · Payson",
+  "regions": [
+   "phx",
+   "rural"
+  ],
+  "description": "",
+  "ages": "6 and younger; after-school programs",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 474-4173",
+  "website": "https://abrighteravenue.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "ABA School House",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Chandler",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 442-5419",
+  "website": "https://abaschoolhouse.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "ACES",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Chandler · Tempe · Avondale",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "3 to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(855) 223-7123",
+  "website": "https://acesaba.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Advanced Autism Services",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "In home across the Valley · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "18 months to 17 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 584-9860",
+  "website": "https://advancedautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Adventure ABA",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Glendale · Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(623) 693-2954",
+  "website": "https://adventureaba.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Ally Pediatric Therapy",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Gilbert · Chandler · Ahwatukee · North Phoenix · Paradise Valley · Peoria · Surprise",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 606-2237",
+  "website": "https://allypediatric.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Anod Care Services",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "In home",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "All ages",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 851-6123",
+  "website": "https://anodcareservices.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Arion Care",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Across the Valley",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "3 years to adult",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 440-7167",
+  "website": "https://arioncare.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Arizona Autism",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Phoenix · Gilbert · Scottsdale · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 726-2300",
+  "website": "https://arizonaautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Attain ABA",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "In home · clinic in Peoria",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "2 years to adult",
+  "insurance": "Ask about your plan",
+  "phone": "(866) 625-4740",
+  "website": "https://attainaba.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Behavior Care Therapy",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "1 to 21 years",
+  "insurance": "Ask about your plan",
+  "phone": "(520) 346-3133",
+  "website": "https://behaviorcaretherapy.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Bierman Autism Centers",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Scottsdale · Tempe",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 9 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 567-0160",
+  "website": "https://biermanautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "The Bista Center",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Mesa · Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "ABA 3 to 7; social groups 7 to 13",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 926-7200",
+  "website": "https://bistacenter.org",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "BlueSprig",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Avondale · Chandler · North Phoenix · Surprise · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 649-0245",
+  "website": "https://bluesprigautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "BP Warriors Therapy Center",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "2 to 6 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 851-6657",
+  "website": "https://bpwtherapy.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Center for Autism & Related Disorders (CARD)",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Chandler · Gilbert · Mesa · Phoenix · Scottsdale · Tempe · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(877) 448-4747",
+  "website": "https://centerforautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Cardinal Pediatric Therapies",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "In home and clinic, multiple locations",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "All ages",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 690-1799",
+  "website": "https://cardinalabatherapy.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Devereux",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "Birth to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 283-1573",
+  "website": "https://devereux.org",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Hope Group",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 14 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 610-6981",
+  "website": "https://hopegroupaz.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Inbloom Autism Services",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Chandler · Deer Valley · Tempe",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 6 years",
+  "insurance": "Ask about your plan",
+  "phone": "(888) 754-0398",
+  "website": "https://inbloomautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Into the Spectrum",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Tempe",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "1 to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 331-4853",
+  "website": "https://intothespectrum.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Java Autism Services",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "In home · Scottsdale · Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to adult",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 405-5876",
+  "website": "https://javaaba.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Kaleidoscope ABA Therapy",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Chandler · Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 7 years",
+  "insurance": "Ask about your plan",
+  "phone": "(877) 222-0399",
+  "website": "https://kfsaba.org",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Life Skills Autism Academy",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Mesa · Peoria · Phoenix · Tempe · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "School age",
+  "insurance": "Ask about your plan",
+  "phone": "(888) 975-4557",
+  "website": "",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "MeBe",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "2 to 6 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 690-2402",
+  "website": "https://mebefamily.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Melmed Center",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 443-0050",
+  "website": "https://melmedcenter.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Phoenix Autism Center",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Glendale · Mesa · Goodyear · Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 6 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 485-4269",
+  "website": "https://phoenixautism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Pinnacle Autism Therapy",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to 18 years",
+  "insurance": "Ask about your plan",
+  "phone": "(866) 342-8847",
+  "website": "https://pinnacleautismtherapy.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Sami's Angels ABA",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Apache Junction · Casa Grande · Flagstaff · Phoenix · Scottsdale · Tucson",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "",
+  "ages": "Birth to 13 years",
+  "insurance": "Ask about your plan",
+  "phone": "",
+  "website": "https://samisangelsaba.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Scottsdale Children's Institute",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "2 to 6 years",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 410-4060",
+  "website": "https://scottsdaleci.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "S.E.E.K. Arizona",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "All ages (call to confirm)",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 902-0771",
+  "website": "https://seekarizona.org",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Sonoran Living & Behavioral Services",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "North Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "2 to 12 years",
+  "insurance": "Ask about your plan",
+  "phone": "(602) 882-4238",
+  "website": "https://sonoranlbs.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Thrive Autism Services",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Cave Creek · Chandler · Gilbert · Mesa · Paradise Valley · Scottsdale · Tempe · Queen Creek",
+  "regions": [
+   "phx"
+  ],
+  "description": "",
+  "ages": "18 months to adult",
+  "insurance": "Ask about your plan",
+  "phone": "(480) 888-5287",
+  "website": "https://thrive-autism.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Total Care ABA Therapy",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "In home · Flagstaff",
+  "regions": [
+   "phx",
+   "north"
+  ],
+  "description": "",
+  "ages": "12 and under",
+  "insurance": "Ask about your plan",
+  "phone": "(404) 400-5004",
+  "website": "https://totalcareaba.com",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Touchstone Health Services: Autism Center of Excellence",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Avondale · Phoenix · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "3 to 17 years",
+  "insurance": "Ask about your plan",
+  "phone": "(866) 207-3882",
+  "website": "https://touchstonehs.org",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Trumpet Behavioral Health",
+  "categories": [
+   "ABA therapy"
+  ],
+  "area": "Glendale · Goodyear · Luke AFB · Maryvale · Sun City · Surprise · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "",
+  "ages": "School age",
+  "insurance": "Ask about your plan",
+  "phone": "(855) 824-5669",
+  "website": "",
+  "source": "Phoenix Children's ABA provider list (Jan 2026)",
+  "familyPick": "",
+  "lastVerified": "2026-12-07"
+ }
 ]
