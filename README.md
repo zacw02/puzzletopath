@@ -30,7 +30,7 @@ Every push to `main` redeploys. Pull requests get their own preview link.
 | What | Where | How to edit |
 |---|---|---|
 | Guide pages (roadmap steps, IEP guide, hard days…) | `src/content/guides/az/*.md` | Plain Markdown. Front matter sets the title, step number and review date. |
-| Directory of organizations | `src/data/az/directory.json` | One entry per organization: `categories` (Diagnosis, ABA therapy, Family support, State program, School), `regions` (phx, tuc, north, rural), `ages`, `insurance`, `source`, and `familyPick` for a short note on places your family used. Update `lastVerified` whenever you call to confirm. |
+| Directory of organizations | `src/data/az/directory.json` | One entry per organization: `categories` (Diagnosis, ABA therapy, Family support, State program, School), `regions` (phx, tuc, north, rural), `ages`, `insurance`, `source`. Update `lastVerified` whenever you call to confirm. |
 | Program table (AzEIP, DDD, AHCCCS…) | `src/data/az/programs.json` | One entry per program. |
 | Community events | `src/content/events/az/*.md` | One Markdown file per event. See "Adding a community event" below. |
 | Glossary | `src/data/glossary.json` | `"TERM": "definition"`. Terms are underlined automatically on guide pages. |
