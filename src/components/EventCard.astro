@@ -34,7 +34,7 @@ const mapLink = d.address ? `https://www.google.com/maps/search/?api=1&query=${e
       </p>
     )}
     <p class="acts">
-      {d.link && <a class="btn p" href={d.link}>Details and sign-up</a>}
+      {d.link && <a class="btn p" href={d.link} target="_blank" rel="noopener">Details<span class="sr"> (opens in a new tab)</span></a>}
       <a class="btn" href={`/events/${e.id}.ics`} download>Add to calendar</a>
       <button class="btn save" type="button" data-save={e.id} aria-pressed="false">Save</button>
     </p>

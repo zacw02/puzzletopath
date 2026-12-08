@@ -56,7 +56,7 @@ end: "19:30"
 category: Recreation       # Support group | Sensory-friendly | Workshop | Recreation | Fundraiser | Other
 ages: 4 to 12              # optional
 cost: $5 per family        # optional; leave out if unknown
-link: https://example.org/signup   # optional; adds a "Details and sign-up" button
+link: https://example.org/signup   # optional; adds a "Details" button that opens in a new tab
 sensoryFriendly: true      # optional; shows in the sensory-friendly filter
 ---
 A sentence or two about the event, in plain Markdown.

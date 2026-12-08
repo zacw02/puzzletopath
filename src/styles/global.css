@@ -87,3 +87,4 @@ tbody tr:hover { background: light-dark(#fafbfc, #161d36); }
   .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; white-space: normal; font-weight: 700; }
   .stack td:empty { display: none; }
 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
