@@ -36,7 +36,7 @@ const links = [
   <footer>
     <div class="wrap">
       <p>Puzzle to Path shares general information, not medical or legal advice. Talk with your child's providers about decisions for your family.</p>
-      <p><a href="/about">About</a> · © {new Date().getFullYear()} Puzzle to Path</p>
+      <p><a href="/our-story">Our story</a> · © {new Date().getFullYear()} Puzzle to Path</p>
     </div>
   </footer>
   <div id="pop" role="tooltip" hidden></div>
@@ -111,6 +111,7 @@ const links = [
   .pill { background: var(--sun); color: #1b2240; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 800; border: 0; font-family: inherit; }
   .es { background: none; color: var(--ink); border: 1.5px solid var(--line); cursor: pointer; min-height: 32px; }
   #esn { flex-basis: 100%; font-size: 14px; color: var(--soft); margin: 0; }
+  @media (max-width: 700px) { nav.site { position: static; } }
   footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
 </style>

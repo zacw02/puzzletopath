@@ -1,0 +1,58 @@
+---
+// "Our story" text and family photo. Used in full on /our-story and as a short version on the home page.
+import { Image } from 'astro:assets';
+import family from '../assets/family-beach.jpg';
+
+interface Props { short?: boolean; }
+const { short = false } = Astro.props;
+const Heading = short ? 'h2' : 'h1';
+---
+<section class="band story" id="our-story">
+  <div class={`wrap grid ${short ? '' : 'full'}`}>
+    <figure>
+      <Image
+        src={family}
+        alt="Our family on the beach, with Nolan up in the air and his sisters and mom laughing nearby"
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 800px) 100vw, 46vw"
+        loading={short ? 'lazy' : 'eager'}
+      />
+    </figure>
+    <div class="text">
+      <p class="kicker">Our story</p>
+      <Heading class="title">We've been where you are.</Heading>
+      {short ? (
+        <>
+          <p>When our son Nolan started showing signs of autism, we had no idea where to begin. It took call after call to the state, friends and family before we finally found where to go.</p>
+          <p>We built Puzzle to Path so the next family doesn't have to start from scratch.</p>
+          <a class="btn sun" href="/our-story">Read our story</a>
+        </>
+      ) : (
+        <>
+          <p>When our son Nolan was little, we started noticing things that made us wonder about autism. We brought it up with our pediatrician and talked with a few friends who had been down this road. Our pediatrician agreed it was worth looking into and told us to start working toward a diagnosis.</p>
+          <p>That sounded simple. It wasn't. We made call after call: to the state, to offices that sent us somewhere else, to friends and family who might know someone who knew something. Every answer seemed to come with three new questions. We did eventually find the right place and got Nolan's evaluation started, but it took far more time, stress and late-night searching than it should have.</p>
+          <p>And the diagnosis was really just the beginning. Next came finding the right ABA company, speech and occupational therapists, sorting out insurance and state programs, and keeping track of every waitlist, phone number and appointment along the way. Some days it felt like a second job.</p>
+          <p>That's why we started Puzzle to Path. We wanted one place that lays out the steps in plain language, points you to the right people to call, and helps you stay organized, so you can spend less time searching and more time with your kid.</p>
+          <p>The system can feel like a puzzle. Your child isn't one. And you don't have to figure it out alone.</p>
+          <p class="sig">Zac, Nolan's dad</p>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { background: light-dark(var(--cream), #18203d); color: var(--brand-ink); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .full { align-items: start; }
+  .full figure { position: sticky; top: 96px; }
+  figure { margin: 0; position: relative; }
+  figure::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; background: var(--teal); border-radius: 26px; opacity: .25; }
+  figure :global(img) { position: relative; display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 18px 40px rgba(33, 51, 77, .18); }
+  .title { font-size: clamp(30px, 4.2vw, 44px); font-weight: 800; }
+  .kicker { font-weight: 800; color: var(--teal); margin: 0 0 6px; }
+  .text p { font-size: 18px; }
+  .sig { font-weight: 800; font-size: 19px; margin-top: 1.4em; }
+  .sun { background: var(--sun); border-color: var(--sun); color: #21334D; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .full figure { position: relative; top: 0; } figure::before { inset: 12px -10px -12px 10px; } }
+</style>
