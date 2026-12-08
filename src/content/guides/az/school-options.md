@@ -22,7 +22,7 @@ From age 3, public schools must offer special education to children who qualify,
 
 Every district runs special education a little differently, so call yours and ask what they have. Here's what one East Valley district offers, as an example of what to ask about:
 
-**Gilbert Public Schools** offers free preschool special education for children 3 to 5 who live in the district. That includes Advantage Preschool, where small classes of up to 12 pair children with autism with typically developing peers, and inclusive Integrated SPICE classrooms. They also run self-contained autism classes from preschool through high school for kids who need more support, plus speech, occupational and physical therapy at school. To start, call the district's Child Find and special education office at (480) 497-3474, or ask your child's school psychologist.
+**Gilbert Public Schools** offers preschool special education for children 3 to 5 who live in the district. It's free if your child qualifies for an IEP; otherwise preschool tuition applies. That includes Advantage Preschool, where small classes of up to 12 pair children with autism with typically developing peers, and inclusive Integrated SPICE classrooms. They also run self-contained autism classes from preschool through high school for kids who need more support, plus speech, occupational and physical therapy at school. To start, call the district's Child Find and special education office at (480) 497-3474, or ask your child's school psychologist.
 
 Questions worth asking any district:
 
