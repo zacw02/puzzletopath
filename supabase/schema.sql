@@ -55,7 +55,7 @@ create policy "own letter drafts" on public.letter_drafts for all to authenticat
 
 -- Limit how many waitlist rows one account can create (stops scripted abuse).
 create or replace function public.limit_waitlists() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security invoker set search_path = public as $$
 begin
   if (select count(*) from public.waitlists where user_id = new.user_id) >= 200 then
     raise exception 'Waitlist limit reached';
@@ -65,3 +65,5 @@ end $$;
 drop trigger if exists limit_waitlists on public.waitlists;
 create trigger limit_waitlists before insert on public.waitlists
   for each row execute function public.limit_waitlists();
+-- Only the trigger should call this function, never the API.
+revoke execute on function public.limit_waitlists() from public, anon, authenticated;
