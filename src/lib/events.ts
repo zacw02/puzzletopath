@@ -23,7 +23,7 @@ export const timeLabel = (t?: string) => {
 export const whenLabel = (e: Ev) => {
   const { date, endDate, start, end } = e.data;
   const days = endDate && isoDay(endDate) !== isoDay(date) ? `${dayLabel(date)} to ${dayLabel(endDate)}` : dayLabel(date);
-  const times = start ? (end ? `${timeLabel(start)} to ${timeLabel(end)}` : timeLabel(start)) : 'All day';
+  const times = start ? (end ? `${timeLabel(start)} to ${timeLabel(end)}` : timeLabel(start)) : e.data.allDay ? 'All day' : 'See details for times';
   return `${days} · ${times}`;
 };
 

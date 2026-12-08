@@ -55,7 +55,7 @@ start: "18:00"             # optional 24-hour local time; leave out for all-day
 end: "19:30"
 category: Recreation       # Support group | Sensory-friendly | Workshop | Recreation | Fundraiser | Other
 ages: 4 to 12              # optional
-cost: $5 per family        # defaults to "Free"
+cost: $5 per family        # optional; leave out if unknown
 link: https://example.org/signup   # optional; adds a "Details and sign-up" button
 sensoryFriendly: true      # optional; shows in the sensory-friendly filter
 ---

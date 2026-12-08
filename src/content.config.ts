@@ -35,9 +35,12 @@ const events = defineCollection({
     end: z.string().regex(/^\d{2}:\d{2}$/).optional(),
     category: z.enum(['Support group', 'Sensory-friendly', 'Workshop', 'Recreation', 'Fundraiser', 'Other']),
     ages: z.string().optional(),
-    cost: z.string().default('Free'),
+    cost: z.string().optional(),
     link: z.string().url().optional(),
     sensoryFriendly: z.boolean().default(false),
+    // Set true for genuinely all-day events. Without a start time and without this, the site says "See details for times".
+    allDay: z.boolean().default(false),
+    organizer: z.string().optional(),
     // Marks placeholder events used to show the layout. Delete these before launch.
     sample: z.boolean().default(false),
   }),

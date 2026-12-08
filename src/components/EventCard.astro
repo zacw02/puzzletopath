@@ -21,15 +21,18 @@ const mapLink = d.address ? `https://www.google.com/maps/search/?api=1&query=${e
     </p>
     <h3>{d.title}</h3>
     <p class="when">{whenLabel(e)}</p>
+    {d.organizer && <p class="org">Hosted by {d.organizer}</p>}
     <p class="where">
       <b>{d.city}</b>{d.venue && <> · {d.venue}</>}
       {mapLink && <> · <a href={mapLink}>Map</a></>}
     </p>
     <div class="desc"><Content /></div>
-    <p class="meta">
-      <span>{d.cost}</span>
-      {d.ages && <span>Ages {d.ages}</span>}
-    </p>
+    {(d.cost || d.ages) && (
+      <p class="meta">
+        {d.cost && <span>{d.cost}</span>}
+        {d.ages && <span>Ages {d.ages}</span>}
+      </p>
+    )}
     <p class="acts">
       {d.link && <a class="btn p" href={d.link}>Details and sign-up</a>}
       <a class="btn" href={`/events/${e.id}.ics`} download>Add to calendar</a>
@@ -78,6 +81,7 @@ const mapLink = d.address ? `https://www.google.com/maps/search/?api=1&query=${e
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
   .tags .tag { margin: 0; }
   .when { font-weight: 700; margin: .2em 0; }
+  .org { font-size: 14px; font-weight: 700; color: var(--teal); margin: .1em 0; }
   .where, .meta { font-size: 15px; color: var(--soft); margin: .2em 0; }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   .desc :global(p) { font-size: 16px; margin: .5em 0; }
