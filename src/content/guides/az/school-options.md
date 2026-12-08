@@ -20,6 +20,24 @@ From age 3, public schools must offer special education to children who qualify,
 
 **ESA-funded homeschool or a mix.** Arizona's ESA lets families use state funds for curriculum, tutoring and therapy outside public school. Taking an ESA means leaving public school, and with it the right to an IEP there.
 
+## What your public school district may offer
+
+Every district runs special education a little differently, so call yours and ask what they have. Here's what one East Valley district offers, as an example of what to ask about:
+
+**Gilbert Public Schools** offers free preschool special education for children 3 to 5 who live in the district. That includes Advantage Preschool, where small classes of up to 12 pair children with autism with typically developing peers, and inclusive Integrated SPICE classrooms. They also run self-contained autism classes from preschool through high school for kids who need more support, plus speech, occupational and physical therapy at school. To start, call the district's Child Find and special education office at (480) 497-3474, or ask your child's school psychologist.
+
+Questions worth asking any district:
+
+1. What preschool special education programs do you have, and how many children are in each class?
+2. Do you have inclusive classrooms where my child learns alongside typically developing kids?
+3. Is there a classroom designed for children with autism? What teaching methods does it use?
+4. Will speech and occupational therapy happen at school, and how often?
+5. What happens when my child turns 5? How do you plan the move to kindergarten?
+
+## Find a school
+
+See [autism-focused schools and district Child Find contacts](/find-help?cat=School) in our directory. It includes public charter schools, private schools and microschools around Arizona.
+
 ## Questions to ask on a school tour
 
 1. How many students and adults are in the classroom?

@@ -1324,5 +1324,697 @@
   "website": "",
   "source": "Phoenix Children's ABA provider list (Jan 2026)",
   "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Gilbert Public Schools: Special Education and Preschool",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert",
+  "regions": [
+   "phx"
+  ],
+  "description": "Free preschool special education for ages 3 to 5 who live in the district, including Advantage Preschool (small classes that pair children with autism with typically developing peers) and inclusive Integrated SPICE classrooms. Self-contained autism classes from preschool through high school, plus school-based speech, occupational and physical therapy. Child Find and special education: (480) 497-3474. Preschool office: (480) 497-3461. Autism questions: (480) 497-3462.",
+  "ages": "3 to 21",
+  "insurance": "Free for district residents",
+  "phone": "(480) 497-3474",
+  "website": "https://www.gilbertschools.net/teaching-learning/special-education",
+  "source": "Gilbert Public Schools website (Dec 2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Mesa Public Schools: Child Find",
+  "categories": [
+   "School"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "Free developmental screening and evaluation for children from 2 years 9 months who live in the district, plus preschool special education.",
+  "ages": "2 years 9 months and up",
+  "insurance": "Free for district residents",
+  "phone": "(480) 472-0706",
+  "website": "https://www.mpsaz.org/o/departments/page/preschool-development-screening",
+  "source": "Mesa Public Schools website",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Chandler Unified School District: Early Childhood Child Find",
+  "categories": [
+   "School"
+  ],
+  "area": "Chandler",
+  "regions": [
+   "phx"
+  ],
+  "description": "Free preschool screenings by appointment for children who live in the district, plus preschool special education.",
+  "ages": "Preschool age",
+  "insurance": "Free for district residents",
+  "phone": "(480) 883-4264",
+  "website": "https://www.cusd80.com",
+  "source": "Chandler Unified website",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Scottsdale Unified School District: Child Find",
+  "categories": [
+   "School"
+  ],
+  "area": "Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "Screening and evaluation through the district special education office.",
+  "ages": "",
+  "insurance": "Free for district residents",
+  "phone": "(480) 484-5070",
+  "website": "https://www.susd.org/departments/special-education/child-find",
+  "source": "Scottsdale Unified website",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Tucson Unified School District: Preschool Child Find",
+  "categories": [
+   "School"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "Free preschool screening and evaluation for children 2 years 10½ months to 5 who live in TUSD boundaries.",
+  "ages": "2 years 10½ months to 5",
+  "insurance": "Free for district residents",
+  "phone": "(520) 232-7034",
+  "website": "https://www.tusd1.org/preschool-child-find",
+  "source": "Tucson Unified website",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Arizona Autism Charter Schools",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix · Peoria · Mesa · Tucson · Online",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "Tuition-free public charter schools focused on autism, in person and online, with instruction guided by behavior analysts.",
+  "ages": "K to 12",
+  "insurance": "Free (public charter)",
+  "phone": "",
+  "website": "https://www.autismcharter.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "SARRC Community School",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix · Tempe · Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "Inclusive early learning for young children with and without autism.",
+  "ages": "15 months to 5 years",
+  "insurance": "",
+  "phone": "(602) 606-9806",
+  "website": "https://autismcenter.org/sarrcs-community-school",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Autism Academy for Education & Development",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert · Tempe · Peoria · Glendale · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "Autism-focused private school for elementary, middle and high school, with online options.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(623) 439-5368",
+  "website": "https://www.aaed.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Autism Journey Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 8 school for students with autism.",
+  "ages": "K to 8",
+  "insurance": "",
+  "phone": "(480) 590-1970",
+  "website": "https://autism-journey-academy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "PS Academy Arizona",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school for students with learning and developmental differences.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(480) 309-4792",
+  "website": "https://www.psacademyarizona.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "L.I.F.E. (Lauren's Institute for Education)",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school with a transition program for ages 14 to 21, therapies, behavioral support and summer programs.",
+  "ages": "K to 21",
+  "insurance": "",
+  "phone": "(480) 621-8361",
+  "website": "https://www.laurensinstitute.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Pathways School",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert · Mesa · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "K to 12 school and evaluation center.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "",
+  "website": "https://www.pathwaysschool.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "ReThink Microschools",
+  "categories": [
+   "School"
+  ],
+  "area": "Gilbert",
+  "regions": [
+   "phx"
+  ],
+  "description": "Microschool for neurodivergent students.",
+  "ages": "Grades 6 to 12",
+  "insurance": "",
+  "phone": "(602) 892-0099",
+  "website": "https://www.rethinkmicroschools.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Polaris Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 8 school for autistic and neurodivergent children.",
+  "ages": "K to 8",
+  "insurance": "",
+  "phone": "(480) 903-1710",
+  "website": "https://www.polarisacademy.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Red Oak Autism Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "Autism-focused school from pre-K through 12th grade.",
+  "ages": "Pre-K to 12",
+  "insurance": "",
+  "phone": "(480) 448-8906",
+  "website": "https://www.redoakautismacademy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "St. Dominic Savio Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Chandler",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school plus early intervention.",
+  "ages": "Early intervention to 12",
+  "insurance": "",
+  "phone": "(480) 659-5456",
+  "website": "https://www.stdomsavio.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Empower Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Queen Creek",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(480) 476-1171",
+  "website": "https://www.empoweracademyeducation.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Rise Learning Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Queen Creek",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(480) 703-5614",
+  "website": "https://www.riselearningacademy.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "AZ Aspire Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Tempe · Queen Creek · Litchfield Park · Scottsdale · Tucson",
+  "regions": [
+   "phx",
+   "tuc"
+  ],
+  "description": "Elementary, middle and high school.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(480) 420-6630",
+  "website": "https://www.azaspireacademy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Victory Autism Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Goodyear · Phoenix · Queen Creek",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 autism school with speech, occupational and physical therapy, plus animal, music and art programs.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(623) 248-8624",
+  "website": "https://www.victoryautismacademy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Achieve School for Autism",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix area · Show Low · Taylor · Snowflake",
+  "regions": [
+   "phx",
+   "rural"
+  ],
+  "description": "Autism school for K to 12 and beyond.",
+  "ages": "K to 12+",
+  "insurance": "",
+  "phone": "",
+  "website": "https://www.asautism.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "ACCEL",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix · Tempe · Buckeye · Mesa",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school and adult day programs.",
+  "ages": "K to 12 and adults",
+  "insurance": "",
+  "phone": "",
+  "website": "https://www.accel.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Banner Children's Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Tempe",
+  "regions": [
+   "phx"
+  ],
+  "description": "School for grades 4 to 12.",
+  "ages": "Grades 4 to 12",
+  "insurance": "",
+  "phone": "(480) 827-5348",
+  "website": "https://www.bannerhealth.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Beyond Autism",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Year-round, full-day program.",
+  "ages": "6 to 22",
+  "insurance": "",
+  "phone": "(602) 541-9743",
+  "website": "https://www.beyond-autism.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Breakthrough Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 8 school.",
+  "ages": "K to 8",
+  "insurance": "",
+  "phone": "(866) 620-9380",
+  "website": "https://www.btacademy.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "The Children's Center for Neurodevelopmental Studies",
+  "categories": [
+   "School"
+  ],
+  "area": "Glendale",
+  "regions": [
+   "phx"
+  ],
+  "description": "Educational, therapeutic and habilitative programs.",
+  "ages": "3 to 22",
+  "insurance": "",
+  "phone": "(623) 915-0345",
+  "website": "https://thechildrenscenteraz.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Edkey Online Academy: ASD Program",
+  "categories": [
+   "School"
+  ],
+  "area": "Online",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Online K to 12 program for students with autism.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(480) 461-3222",
+  "website": "https://edkeyonline.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Gateway Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Middle and high school for students with high-functioning autism.",
+  "ages": "Grades 6 to 12",
+  "insurance": "",
+  "phone": "(480) 998-1071",
+  "website": "https://gatewayacademy.us",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Goodwin Learning Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "In home and online",
+  "regions": [
+   "phx",
+   "tuc",
+   "north",
+   "rural"
+  ],
+  "description": "Private K to 12 school with one-on-one instruction. ESA-approved.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(602) 539-0150",
+  "website": "https://goodwinlearningacademy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "STAR Autism Academy (Star Center for Children)",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Elementary special education on campus and online, for children with significant language, communication, learning and behavior needs.",
+  "ages": "5 to 14",
+  "insurance": "",
+  "phone": "(602) 548-3038",
+  "website": "https://www.starautismacademy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Integrative Learning Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Peoria",
+  "regions": [
+   "phx"
+  ],
+  "description": "Christ-centered private microschool.",
+  "ages": "K to 5",
+  "insurance": "",
+  "phone": "(303) 551-4902",
+  "website": "https://integrativelearningacademy.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Kids Prep Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "Preschool, including children with special needs.",
+  "ages": "Preschool",
+  "insurance": "",
+  "phone": "(602) 772-1657",
+  "website": "https://www.kpaaz.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Lexington",
+  "categories": [
+   "School"
+  ],
+  "area": "Show Low · Mesa · Phoenix · Maryvale · Taylor · South Mountain",
+  "regions": [
+   "phx",
+   "rural"
+  ],
+  "description": "K to 12 school, after-school, summer camps and adult day programs.",
+  "ages": "K to 12 and adults",
+  "insurance": "",
+  "phone": "(480) 900-1009",
+  "website": "https://www.lexingtonservices.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Life Development Institute: Academy of Lifelong Learning",
+  "categories": [
+   "School"
+  ],
+  "area": "Glendale",
+  "regions": [
+   "phx"
+  ],
+  "description": "High school, post-secondary and summer programs for teens and young adults.",
+  "ages": "Grades 9 to 12 and young adults",
+  "insurance": "",
+  "phone": "(623) 773-1545",
+  "website": "https://www.discoverldi.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "New Way Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Phoenix",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 12 school.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(602) 389-8600",
+  "website": "https://www.newwayacademy.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "The United School for Autism",
+  "categories": [
+   "School"
+  ],
+  "area": "Scottsdale",
+  "regions": [
+   "phx"
+  ],
+  "description": "School for students with autism.",
+  "ages": "Grades 1 to 12+",
+  "insurance": "",
+  "phone": "(480) 860-1339",
+  "website": "https://www.theunitedschool.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Thriving Minds Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Apache Junction",
+  "regions": [
+   "phx"
+  ],
+  "description": "K to 5 school.",
+  "ages": "K to 5",
+  "insurance": "",
+  "phone": "(480) 806-8000",
+  "website": "https://www.thrivingmindsaz.com",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "True North Academy",
+  "categories": [
+   "School"
+  ],
+  "area": "Scottsdale area",
+  "regions": [
+   "phx"
+  ],
+  "description": "Private elementary microschool with individualized learning plans.",
+  "ages": "Elementary",
+  "insurance": "",
+  "phone": "(480) 757-3527",
+  "website": "https://www.truenorthaz.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "Abbie School",
+  "categories": [
+   "School"
+  ],
+  "area": "Tucson",
+  "regions": [
+   "tuc"
+  ],
+  "description": "K to 12 school.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(520) 300-6103",
+  "website": "https://abbieschool.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
+ },
+ {
+  "name": "ASCEND",
+  "categories": [
+   "School"
+  ],
+  "area": "Prescott",
+  "regions": [
+   "north"
+  ],
+  "description": "K to 12 school.",
+  "ages": "K to 12",
+  "insurance": "",
+  "phone": "(928) 443-9290",
+  "website": "https://azautismascend.org",
+  "source": "Autism Society of Greater Phoenix school list (2026)",
+  "lastVerified": "2026-12-07"
  }
 ]

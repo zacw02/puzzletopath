@@ -57,7 +57,7 @@ const Q = [
     if (ins === 'ahcccs' || ins === 'both') s.push(['Call your AHCCCS health plan.', 'Ask for its list of autism diagnosing and treating providers. Medically necessary therapies are covered.']);
     if (ins === 'priv' || ins === 'both') s.push(["Get your plan's autism benefit in writing.", 'Ask about age or dollar limits and prior authorization, and ask HR if the plan is self-funded. <a href="/guide/az/paying-for-care">More on paying</a>']);
     if (ins === 'none') s.push(['See if your child qualifies for AHCCCS.', "Apply at healthearizonaplus.gov. Many children qualify even when parents don't."]);
-    if (age !== 'u3') s.push([age === 'p' ? 'Learn about the kinds of preschool programs.' : 'Learn about the kinds of school programs.', 'District, charter, private, therapy-based and ESA options, and what to ask on a tour. <a href="/guide/az/school-options">Read the school guide</a>, and prep with the <a href="/guide/az/iep-meetings">IEP meeting guide</a>.']);
+    if (age !== 'u3') s.push([age === 'p' ? 'Learn about the kinds of preschool programs.' : 'Learn about the kinds of school programs.', 'District, charter, private, therapy-based and ESA options, and what to ask on a tour. <a href="/guide/az/school-options">Read the school guide</a>, <a href="/find-help?cat=School">browse schools and district contacts</a>, and prep with the <a href="/guide/az/iep-meetings">IEP meeting guide</a>.']);
     s.push(['Talk to another parent.', regionTip[reg] + ' <a href="/find-help">Find help</a>']);
     s.push(['Start your records binder.', '<a href="/guide/az/records-binder">What to keep</a>']);
     return s;

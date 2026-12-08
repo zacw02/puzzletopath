@@ -38,7 +38,7 @@ const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : 
             {(d.ages || d.insurance) && (
               <dl class="facts">
                 {d.ages && <><dt>Ages</dt><dd>{d.ages}</dd></>}
-                {d.insurance && <><dt>Insurance</dt><dd>{d.insurance}</dd></>}
+                {d.insurance && <><dt>{d.categories.includes('School') ? 'Cost' : 'Insurance'}</dt><dd>{d.insurance}</dd></>}
               </dl>
             )}
             <p class="contact">
@@ -61,6 +61,13 @@ const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : 
   const cats = document.getElementById('cats')!, none = document.getElementById('none')!, count = document.getElementById('count')!;
   const items = [...document.querySelectorAll<HTMLElement>('.ent')];
   let cat = 'All';
+  // Allow links like /find-help?cat=School&reg=phx to open pre-filtered.
+  const params = new URLSearchParams(location.search);
+  const pc = params.get('cat'), pr = params.get('reg');
+  if (pc && cats.querySelector(`[data-c="${CSS.escape(pc)}"]`)) {
+    cat = pc; cats.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.c === pc)));
+  }
+  if (pr && [...reg.options].some(o => o.value === pr)) reg.value = pr;
   const filter = () => {
     const t = q.value.trim().toLowerCase(); let n = 0;
     for (const el of items) {
