@@ -6,8 +6,7 @@ type Entry = (typeof directory)[number];
 const order = ['Diagnosis', 'ABA therapy', 'Family support', 'State program', 'School'];
 const cats = ['All', ...order.filter(c => directory.some(d => d.categories.includes(c)))];
 const regions = [['', 'All of Arizona'], ['phx', 'Phoenix area'], ['tuc', 'Tucson and south'], ['north', 'Northern Arizona'], ['rural', 'Other parts of the state']];
-// Our family's picks first, then alphabetical.
-const list: Entry[] = [...directory].sort((a, b) => Number(!!b.familyPick) - Number(!!a.familyPick) || a.name.localeCompare(b.name));
+const list: Entry[] = [...directory].sort((a, b) => a.name.localeCompare(b.name));
 const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : list.filter(d => d.categories.includes(c)).length]));
 ---
 <Base title="Find help in Arizona" description="Autism diagnosis providers, ABA therapy, family support and state programs across Arizona.">
@@ -30,9 +29,8 @@ const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : 
 
       <div class="dir" id="dir">
         {list.map(d => (
-          <div class={`ent ${d.familyPick ? 'pick' : ''}`} data-cats={d.categories.join('|')} data-reg={d.regions.join(' ')}
+          <div class="ent" data-cats={d.categories.join('|')} data-reg={d.regions.join(' ')}
             data-text={`${d.name} ${d.area} ${d.description} ${d.categories.join(' ')} ${d.insurance} ${d.ages}`.toLowerCase()}>
-            {d.familyPick && <p class="fam">Our family's pick: {d.familyPick}</p>}
             <p class="tags">{d.categories.map(c => <span class="tag">{c}</span>)}</p>
             <h3>{d.name}</h3>
             <p class="area">{d.area}</p>
@@ -53,7 +51,7 @@ const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : 
         ))}
       </div>
       <p class="empty" id="none" hidden>Nothing matches yet. Try another word or area.</p>
-      <p class="note">Know a provider that should be here, or see something out of date? A way to send us suggestions is coming soon. Being listed here isn't an endorsement unless it says it's our family's pick.</p>
+      <p class="note">Know a provider that should be here, or see something out of date? A way to send us suggestions is coming soon.</p>
     </div>
   </section>
 </Base>
@@ -95,8 +93,6 @@ const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : 
   .dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
   .ent { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; }
   .ent[hidden] { display: none; }
-  .ent.pick { border: 2px solid var(--teal); background: light-dark(#f1f8f7, #18263a); }
-  .fam { margin: 0 0 10px; font-weight: 800; font-size: 14px; color: var(--teal); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
   .tags .tag { margin: 0; }
   .ent h3 { font-size: 18px; margin-bottom: 2px; }
