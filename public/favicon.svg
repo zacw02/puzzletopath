@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#24305e"/><path d="M20 20c-4-6-8-9-12-9a9 9 0 0 0 0 18c4 0 8-3 12-9s8-9 12-9a9 9 0 0 1 0 18" transform="translate(0 0) scale(.9) translate(2.2 2.2)" stroke="#ffc93c" stroke-width="3.6" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Puzzle to Path mark</title>
+  <desc id="desc">A winding route through three colorful stepping blocks.</desc>
+  <rect x="16" y="88" width="68" height="68" rx="20" fill="#2C8C88"/>
+  <rect x="62" y="40" width="68" height="68" rx="20" fill="#F4BE5E"/>
+  <rect x="108" y="82" width="58" height="58" rx="18" fill="#E98972"/>
+  <path d="M37 122h34c9 0 15-6 15-15V82c0-9 6-15 15-15h35" fill="none" stroke="#21334D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m127 55 14 12-14 12" fill="none" stroke="#21334D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37" cy="122" r="6" fill="#FCF7EF" stroke="#21334D" stroke-width="4"/>
+</svg>
