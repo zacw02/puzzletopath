@@ -12,8 +12,6 @@ From age 3, public schools must offer special education to children who qualify,
 
 **District preschool and public school.** Free, with an IEP and therapy built into the school day. Classrooms range from inclusive to small, specialized rooms. You keep the full legal protections of an IEP.
 
-**Charter schools.** Public and free. They must follow IEPs, though the special education support each one offers varies widely. Ask exactly how they deliver the services in the IEP.
-
 **Autism-focused private schools.** Small classes and staff trained in autism, sometimes with therapy on site. Private schools don't have to follow an IEP. ESA funds can help with tuition.
 
 **Therapy-based programs.** Clinic or center programs that mix therapy with school-readiness skills, often for younger children. Check what insurance covers and how they plan the move to school.
