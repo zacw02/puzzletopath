@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
 const tabs = [['iep', 'Request an IEP evaluation'], ['ins', 'Appeal an insurance denial'], ['ddd', 'DDD intake call script']];
 ---
 <Base title="Letter templates" description="Fill-in letters to request an IEP evaluation and appeal an insurance denial, plus a DDD intake call script.">
+  <PageHeader kicker="Tools" kickerHref="/tools" accent="gold" title="Letter templates and call scripts" lede="Fill in the boxes and the letter writes itself. Nothing you type is sent anywhere unless you sign in and choose Save draft." />
   <section class="band">
     <div class="wrap">
-      <h1>Letter templates and call scripts</h1>
-      <p class="lede">Fill in the boxes and the letter writes itself. Nothing you type is sent anywhere unless you sign in and choose Save draft.</p>
       <div class="tabs" role="tablist" id="ttabs">
         {tabs.map(([k, l], i) => <button class="btn" role="tab" type="button" data-k={k} aria-selected={String(i === 0)}>{l}</button>)}
       </div>

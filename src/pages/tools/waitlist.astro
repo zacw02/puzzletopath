@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
 const types = ['Diagnosis', 'Speech', 'OT', 'ABA', 'Feeding', 'School or program', 'Other'];
 ---
 <Base title="Waitlist tracker" description="Track every therapy and diagnosis waitlist, its status and when to follow up.">
+  <PageHeader kicker="Tools" kickerHref="/tools" accent="teal" title="Waitlist tracker" lede="Being on several waitlists at once is normal. Keep track of who you called and when to follow up, on any device." />
   <section class="band">
     <div class="wrap">
-      <h1>Waitlist tracker</h1>
-      <p class="lede">Being on several waitlists at once is normal. Keep track of who you called and when to follow up, on any device.</p>
 
       <div class="gate" id="gate" hidden>
         <p><b>Sign in to use the waitlist tracker.</b> Your list is saved to your account, so it's there on your phone and your computer, and only you can see it.</p>
@@ -102,7 +102,7 @@ const types = ['Diagnosis', 'Speech', 'OT', 'ABA', 'Feeding', 'School or program
 </script>
 
 <style>
-  .gate { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+  .gate { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--teal); border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
   .gate p { flex-basis: 100%; margin: 0 0 4px; }
   .wl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0 8px; }
   :global(.due) { background: var(--warn); font-weight: 800; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }

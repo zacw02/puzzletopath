@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import EventCard from '../../components/EventCard.astro';
 import { getEvents, buildDayAZ } from '../../lib/events';
 
@@ -10,10 +11,9 @@ const cats = [...new Set(events.map(e => e.data.category))].sort();
 const hasSamples = events.some(e => e.data.sample);
 ---
 <Base title="Community events" description="Autism-friendly events, support groups and workshops around Arizona.">
+  <PageHeader kicker="Community" accent="coral" title="Community events" lede="Support groups, sensory-friendly outings and workshops for families around Arizona." />
   <section class="band">
     <div class="wrap">
-      <h1>Community events</h1>
-      <p class="lede">Support groups, sensory-friendly outings and workshops for families around Arizona. Know of one we're missing? Let us know.</p>
       {hasSamples && <p class="sample-note">Events marked <b>Sample</b> only show the layout. Real events replace them before launch.</p>}
 
       <div class="filters" role="group" aria-label="Filter events">

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import directory from '../data/az/directory.json';
 
 type Entry = (typeof directory)[number];
@@ -10,10 +11,9 @@ const list: Entry[] = [...directory].sort((a, b) => a.name.localeCompare(b.name)
 const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : list.filter(d => d.categories.includes(c)).length]));
 ---
 <Base title="Find help in Arizona" description="Autism diagnosis providers, ABA therapy, family support and state programs across Arizona.">
+  <PageHeader kicker="Directory" accent="coral" title="Find help in Arizona" lede={`${list.length} places for autism evaluations, ABA therapy and family support, plus the state programs that help pay for them.`} />
   <section class="band">
     <div class="wrap">
-      <h1>Find help in Arizona</h1>
-      <p class="lede">{list.length} places for autism evaluations, ABA therapy and family support, plus the state programs that help pay for them.</p>
       <div class="learning">
         <p><b>We're still learning too.</b> This list will grow as more families share who helped them. Waitlists, ages and insurance change often, so call to confirm before you count on anything here.</p>
       </div>
@@ -82,7 +82,7 @@ const counts = Object.fromEntries(cats.map(c => [c, c === 'All' ? list.length : 
 </script>
 
 <style>
-  .learning { background: var(--cream); border: 1px solid var(--line); border-left: 6px solid var(--teal); border-radius: 12px; padding: 4px 18px; max-width: 820px; }
+  .learning { background: light-dark(var(--cream), #18203d); border: 1px solid var(--line); border-left: 6px solid var(--teal); border-radius: 12px; padding: 4px 18px; max-width: 820px; }
   .learning p { font-size: 16px; }
   .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 22px 0 12px; }
   .filters input { flex: 1 1 260px; width: auto; }

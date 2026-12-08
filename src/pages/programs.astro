@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import programs from '../data/az/programs.json';
 ---
 <Base title="Who does what in Arizona" description="AzEIP, DDD, AHCCCS, ALTCS, IEPs and ESA: who each program is for and how to start.">
+  <PageHeader kicker="Arizona programs" accent="teal" title="Who does what in Arizona" lede="The acronyms are the hardest part. Here's what each program is for, and how to start." />
   <section class="band" data-gl>
     <div class="wrap">
-      <h1>Who does what in Arizona</h1>
-      <p class="lede">The acronyms are the hardest part. Here's what each program is for, and how to start.</p>
       <table class="stack">
         <thead><tr><th>Program</th><th>Who it's for</th><th>What it gives</th><th>How to start</th></tr></thead>
         <tbody>{programs.map(p => <tr><td class="nog"><b>{p.name}</b></td><td>{p.who}</td><td>{p.gives}</td><td>{p.start}</td></tr>)}</tbody>

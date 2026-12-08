@@ -1,0 +1,64 @@
+---
+// Colored header band for inside pages: kicker, title, intro, and the logo's stepping blocks as decoration.
+interface Props {
+  title: string;
+  lede?: string;
+  kicker?: string;
+  kickerHref?: string;
+  accent?: 'teal' | 'gold' | 'coral';
+  /** For roadmap pages: current step and total, shown as a row of stepping stones. */
+  step?: number;
+  steps?: number;
+  titleId?: string;
+}
+const { title, lede, kicker, kickerHref, accent = 'teal', step, steps, titleId } = Astro.props;
+---
+<header class={`ph ${accent}`}>
+  <div class="wrap inner">
+    <div class="copy">
+      {kicker && (kickerHref ? <a class="kicker" href={kickerHref}>{kicker}</a> : <p class="kicker">{kicker}</p>)}
+      <h1 id={titleId}>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      {step && steps && (
+        <ol class="stones" aria-label={`Step ${step} of ${steps}`}>
+          {Array.from({ length: steps }, (_, i) => <li class={i + 1 < step ? 'done' : i + 1 === step ? 'now' : ''}>{i + 1}</li>)}
+        </ol>
+      )}
+      <slot />
+    </div>
+    <svg class="art" viewBox="0 0 180 180" aria-hidden="true">
+      <rect x="16" y="88" width="68" height="68" rx="20" class="b1" />
+      <rect x="62" y="40" width="68" height="68" rx="20" class="b2" />
+      <rect x="108" y="82" width="58" height="58" rx="18" class="b3" />
+      <path d="M37 122h34c9 0 15-6 15-15V82c0-9 6-15 15-15h35" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13" />
+      <circle cx="37" cy="122" r="6" fill="var(--cream)" stroke="currentColor" stroke-width="4" />
+    </svg>
+  </div>
+</header>
+
+<style>
+  .ph { position: relative; overflow: hidden; background: light-dark(var(--cream), #18203d); padding: clamp(32px, 5vw, 64px) max(5vw, 16px) clamp(28px, 4vw, 52px); }
+  .ph::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+    background: linear-gradient(90deg, #2C8C88 0 33.3%, #F4BE5E 33.3% 66.6%, #E98972 66.6%); }
+  .inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 17vw, 220px); gap: 32px; align-items: center; }
+  .copy { position: relative; z-index: 1; }
+  h1 { margin-bottom: .3em; color: var(--brand-ink); }
+  .lede { margin: 0; max-width: 62ch; }
+  .kicker { display: inline-block; font-weight: 800; font-size: 15px; margin: 0 0 10px; text-decoration: none; padding: 4px 12px; border-radius: 99px; }
+  a.kicker:hover { text-decoration: underline; }
+  .teal .kicker { background: light-dark(#d9efed, #1f3f47); color: light-dark(#1f6f6c, #8fd9d4); }
+  .gold .kicker { background: light-dark(#fcecc9, #463b1f); color: light-dark(#7a5a12, #f4d48f); }
+  .coral .kicker { background: light-dark(#fbe0d9, #4a2a2a); color: light-dark(#9a4330, #f4b5a6); }
+  .art { width: 100%; height: auto; color: #21334D; filter: drop-shadow(0 14px 22px rgba(33, 51, 77, .14)); }
+  .art .b1 { fill: #2C8C88; } .art .b2 { fill: #F4BE5E; } .art .b3 { fill: #E98972; }
+  .teal .art { transform: rotate(-4deg); } .gold .art { transform: rotate(3deg); } .coral .art { transform: rotate(-2deg) scaleX(-1); }
+  .stones { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
+  .stones li { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    background: var(--bg); border: 2px solid var(--line); color: var(--soft); }
+  .stones li.done { background: #2C8C88; border-color: #2C8C88; color: #fff; }
+  .stones li.now { background: #F4BE5E; border-color: #F4BE5E; color: #21334D; transform: translateY(-3px); box-shadow: 0 6px 12px rgba(33, 51, 77, .15); }
+  @media (max-width: 700px) {
+    .inner { grid-template-columns: 1fr; }
+    .art { position: absolute; right: -36px; top: -28px; width: 150px; opacity: .22; }
+  }
+</style>

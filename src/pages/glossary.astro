@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 import G from '../data/glossary.json';
 
 const terms = Object.entries(G as Record<string, string>).sort(([a], [b]) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 ---
 <Base title="Glossary" description="Every autism, insurance and special education acronym, in plain English.">
+  <PageHeader kicker="Plain English" accent="gold" title="Glossary" lede="Every acronym you'll hear, in plain English." />
   <section class="band">
     <div class="wrap">
-      <h1>Glossary</h1>
-      <p class="lede">Every acronym you'll hear, in plain English.</p>
       <input id="gq" type="search" placeholder="Look up a term" aria-label="Search the glossary" style="max-width:420px;margin:12px 0 24px" />
       <dl class="gl">
         {terms.map(([k, v]) => <div data-text={`${k} ${v}`.toLowerCase()}><dt id={k.toLowerCase().replace(/\s+/g, '-')}>{k[0].toUpperCase() + k.slice(1)}</dt><dd>{v}</dd></div>)}

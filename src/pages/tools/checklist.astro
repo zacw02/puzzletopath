@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
 const items = [
   'Get copies of the diagnostic report (keep several)',
   'Start a records binder',
@@ -14,11 +15,10 @@ const items = [
 ];
 ---
 <Base title="After-diagnosis checklist" description="Ten things to do in the first month after an autism diagnosis.">
+  <PageHeader kicker="Tools" kickerHref="/tools" accent="coral" title="Your after-diagnosis checklist" lede="Check things off as you go. Your progress stays saved in this browser." />
   <section class="band">
     <div class="wrap two">
       <div>
-        <h1>Your after-diagnosis checklist</h1>
-        <p class="lede">Check things off as you go. Your progress stays saved in this browser.</p>
         <div class="prog"><i id="bar"></i></div>
         <p class="note" id="cnt"></p>
         <button class="btn" id="reset" type="button">Clear checklist</button>
