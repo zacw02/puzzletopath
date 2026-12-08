@@ -6,62 +6,105 @@ const types = ['Diagnosis', 'Speech', 'OT', 'ABA', 'Feeding', 'School or program
   <section class="band">
     <div class="wrap">
       <h1>Waitlist tracker</h1>
-      <p class="lede">Being on several waitlists at once is normal. Keep track of who you called and when to follow up. Saved in this browser only.</p>
-      <form class="wl" id="wlf">
-        <label class="f">Provider<input id="w_n" required placeholder="Clinic or doctor" /></label>
-        <label class="f">Type<select id="w_t">{types.map(t => <option>{t}</option>)}</select></label>
-        <label class="f">Date added<input id="w_d" type="date" /></label>
-        <label class="f">Follow up on<input id="w_f" type="date" /></label>
-        <button class="btn p" type="submit">Add to tracker</button>
-      </form>
-      <div class="scroll">
-        <table class="stack">
-          <thead><tr><th>Provider</th><th>Type</th><th>Added</th><th>Status</th><th>Follow up</th><th></th></tr></thead>
-          <tbody id="wlb"></tbody>
-        </table>
+      <p class="lede">Being on several waitlists at once is normal. Keep track of who you called and when to follow up, on any device.</p>
+
+      <div class="gate" id="gate" hidden>
+        <p><b>Sign in to use the waitlist tracker.</b> Your list is saved to your account, so it's there on your phone and your computer, and only you can see it.</p>
+        <a class="btn p" id="gateIn" href="/account">Sign in</a>
+        <a class="btn" id="gateUp" href="/account?mode=signup">Create a free account</a>
+      </div>
+
+      <div id="tool" hidden>
+        <form class="wl" id="wlf">
+          <label class="f">Provider<input id="w_n" required maxlength="200" placeholder="Clinic or doctor" /></label>
+          <label class="f">Type<select id="w_t">{types.map(t => <option>{t}</option>)}</select></label>
+          <label class="f">Date added<input id="w_d" type="date" /></label>
+          <label class="f">Follow up on<input id="w_f" type="date" /></label>
+          <button class="btn p" type="submit" id="addBtn">Add to tracker</button>
+        </form>
+        <p class="note" id="err" role="status"></p>
+        <div class="scroll">
+          <table class="stack">
+            <thead><tr><th>Provider</th><th>Type</th><th>Added</th><th>Status</th><th>Follow up</th><th></th></tr></thead>
+            <tbody id="wlb"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
 <script>
-  import { store, esc, today, fmtDate } from '../../scripts/util';
-  type Item = { n: string; t: string; d: string; f: string; s: string };
-  const KEY = 'ptp-waitlists-v1', ST = ['Waiting', 'Scheduled', 'Started', 'No longer needed'];
-  let W = store.get<Item[]>(KEY, []);
-  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
-  const body = document.getElementById('wlb')!;
+  import { supabase, currentUser, signInUrl } from '../../scripts/supabase';
+  import { esc, today, fmtDate } from '../../scripts/util';
+  type Row = { id: string; provider: string; type: string; added_on: string; follow_up: string | null; status: string };
+  const ST = ['Waiting', 'Scheduled', 'Started', 'No longer needed'];
   const heads = ['Provider', 'Type', 'Added', 'Status', 'Follow up', ''];
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const body = document.getElementById('wlb')!, err = document.getElementById('err')!;
+  let rows: Row[] = [];
+
   const cell = (i: number, html: string) => `<td data-l="${heads[i]}">${html}</td>`;
-  $('w_d').value = today();
   const draw = () => {
     const t = today();
-    body.innerHTML = W.length ? W.map((x, i) => '<tr>' +
-      cell(0, `<b>${esc(x.n)}</b>`) + cell(1, esc(x.t)) + cell(2, `<span class="nw">${esc(fmtDate(x.d))}</span>`) +
-      cell(3, `<select data-i="${i}" aria-label="Status for ${esc(x.n)}">${ST.map(s => `<option${s === x.s ? ' selected' : ''}>${s}</option>`).join('')}</select>`) +
-      cell(4, x.f ? (x.f <= t && x.s === 'Waiting' ? `<span class="due">Call ${esc(fmtDate(x.f))}</span>` : `<span class="nw">${esc(fmtDate(x.f))}</span>`) : '') +
-      cell(5, `<button class="btn" type="button" data-del="${i}">Remove</button>`) + '</tr>').join('')
+    body.innerHTML = rows.length ? rows.map(x => '<tr>' +
+      cell(0, `<b>${esc(x.provider)}</b>`) + cell(1, esc(x.type)) + cell(2, `<span class="nw">${esc(fmtDate(x.added_on))}</span>`) +
+      cell(3, `<select data-id="${esc(x.id)}" aria-label="Status for ${esc(x.provider)}">${ST.map(s => `<option${s === x.status ? ' selected' : ''}>${s}</option>`).join('')}</select>`) +
+      cell(4, x.follow_up ? (x.follow_up <= t && x.status === 'Waiting' ? `<span class="due">Call ${esc(fmtDate(x.follow_up))}</span>` : `<span class="nw">${esc(fmtDate(x.follow_up))}</span>`) : '') +
+      cell(5, `<button class="btn" type="button" data-del="${esc(x.id)}">Remove</button>`) + '</tr>').join('')
       : '<tr><td colspan="6" class="empty">No waitlists yet. Add the first one above.</td></tr>';
   };
-  document.getElementById('wlf')!.addEventListener('submit', e => {
+  const fail = (e: { message: string } | null) => { err.textContent = e ? 'Something went wrong saving that. Please try again.' : ''; return !!e; };
+
+  async function load() {
+    const { data, error } = await supabase!.from('waitlists').select('id,provider,type,added_on,follow_up,status').order('created_at');
+    if (!fail(error)) { rows = data ?? []; draw(); }
+  }
+
+  async function init() {
+    const user = await currentUser();
+    if (!user) {
+      const back = signInUrl();
+      (document.getElementById('gateIn') as HTMLAnchorElement).href = back;
+      (document.getElementById('gateUp') as HTMLAnchorElement).href = back + '&mode=signup';
+      document.getElementById('gate')!.hidden = false; return;
+    }
+    document.getElementById('tool')!.hidden = false;
+    $('w_d').value = today();
+    await load();
+  }
+
+  document.getElementById('wlf')!.addEventListener('submit', async e => {
     e.preventDefault();
-    const n = $('w_n').value.trim(); if (!n) return;
-    W.push({ n, t: $('w_t').value, d: $('w_d').value || today(), f: $('w_f').value, s: 'Waiting' });
-    store.set(KEY, W); $('w_n').value = ''; $('w_f').value = ''; draw(); $('w_n').focus();
+    const provider = $('w_n').value.trim(); if (!provider) return;
+    const btn = document.getElementById('addBtn') as HTMLButtonElement; btn.disabled = true;
+    const { data, error } = await supabase!.from('waitlists')
+      .insert({ provider, type: $('w_t').value, added_on: $('w_d').value || today(), follow_up: $('w_f').value || null })
+      .select('id,provider,type,added_on,follow_up,status').single();
+    btn.disabled = false;
+    if (fail(error)) return;
+    rows.push(data as Row); draw(); $('w_n').value = ''; $('w_f').value = ''; $('w_n').focus();
   });
-  body.addEventListener('change', e => {
-    const el = e.target as HTMLSelectElement; if (el.dataset.i == null) return;
-    W[+el.dataset.i].s = el.value; store.set(KEY, W); draw();
+
+  body.addEventListener('change', async e => {
+    const el = e.target as HTMLSelectElement; const id = el.dataset.id; if (!id) return;
+    const { error } = await supabase!.from('waitlists').update({ status: el.value }).eq('id', id);
+    if (!fail(error)) { rows.find(r => r.id === id)!.status = el.value; draw(); }
   });
-  body.addEventListener('click', e => {
-    const i = (e.target as HTMLElement).dataset.del; if (i == null) return;
-    W.splice(+i, 1); store.set(KEY, W); draw();
+
+  body.addEventListener('click', async e => {
+    const id = (e.target as HTMLElement).dataset.del; if (!id) return;
+    const { error } = await supabase!.from('waitlists').delete().eq('id', id);
+    if (!fail(error)) { rows = rows.filter(r => r.id !== id); draw(); }
   });
-  draw();
+
+  init();
 </script>
 
 <style>
-  .wl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0; }
+  .gate { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+  .gate p { flex-basis: 100%; margin: 0 0 4px; }
+  .wl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 20px 0 8px; }
   :global(.due) { background: var(--warn); font-weight: 800; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
   :global(.nw) { white-space: nowrap; }
   #wlb :global(.btn) { min-height: 36px; padding: 4px 12px; font-size: 14px; }

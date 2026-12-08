@@ -10,6 +10,7 @@
     "check-data": "node scripts/check-data.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "astro": "7.4.14"
   }
 }

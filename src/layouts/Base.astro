@@ -26,6 +26,7 @@ const links = [
     <div class="wrap">
       <a class="logo" href="/"><Logo />Puzzle to Path</a>
       <div class="links">{links.map(([href, label]) => <a href={href}>{label}</a>)}</div>
+      <a class="pill acct" id="acct" href="/account">Sign in</a>
       <span class="pill" title="More states coming">Arizona</span>
       <button class="pill es" id="es" type="button" aria-expanded="false">Español</button>
       <p id="esn" hidden>La versión en español viene pronto. The Spanish version is coming soon.</p>
@@ -42,6 +43,10 @@ const links = [
 
   <script>
     import G from '../data/glossary.json';
+    import { currentUser } from '../scripts/supabase';
+
+    // Show "My account" in the nav once someone is signed in.
+    currentUser().then(u => { if (u) document.getElementById('acct')!.textContent = 'My account'; });
     const Gl: Record<string, string> = G;
 
     // Spanish placeholder
@@ -108,6 +113,7 @@ const links = [
   .links a { text-decoration: none; opacity: .9; padding: 6px 0; }
   .links a:hover { opacity: 1; text-decoration: underline; }
   .pill { background: var(--sun); color: #1b2240; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 800; border: 0; font-family: inherit; }
+  .acct { background: #fff; text-decoration: none; }
   .es { background: none; color: #fff; border: 1.5px solid rgba(255,255,255,.4); cursor: pointer; min-height: 32px; }
   #esn { flex-basis: 100%; font-size: 14px; color: #cfd7f2; margin: 0; }
   footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }

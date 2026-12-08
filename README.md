@@ -91,9 +91,19 @@ Use a blockquote that starts with **In Arizona** for the state-specific box:
 3. Add state-specific terms to `glossary.json`.
 4. Then add a state picker to the nav and make the home page, quiz and pages read the chosen state. Right now they use `az`.
 
+## Accounts and the database
+
+Sign-in (email + password, or Google) and saved data run on **Supabase**, connected through Vercel's Marketplace. Vercel adds the settings (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` and others) to the project automatically.
+
+- Tables and security rules: `supabase/schema.sql`. To change them, edit the file and run it in Supabase → SQL Editor.
+- Every table uses row-level security: a person can only read and change their own rows. Signed-out visitors get no access.
+- What needs an account: the waitlist tracker, saving events and saving letter drafts. Everything else works without one.
+- Bot protection: email confirmation is required, the sign-up form has a hidden honeypot field and a minimum fill time, Supabase rate-limits sign-ups, and each account is capped at 200 waitlist rows. To add Cloudflare Turnstile later, turn on CAPTCHA in Supabase → Authentication → Attack Protection and pass `captchaToken` in `src/pages/account/index.astro`.
+- To run accounts locally: install the Vercel CLI, run `vercel link` then `vercel env pull .env`, then `npm run dev`. Never commit `.env`.
+
 ## Privacy
 
-The quiz, letter templates, waitlist tracker and checklist run entirely in the visitor's browser. Saved items use `localStorage` on that device only. Nothing is sent to a server. Keep it that way, or update the site's wording if that changes.
+The quiz, letter templates and checklist run entirely in the visitor's browser. The checklist uses `localStorage` on that device only. The waitlist tracker, saved events and saved letter drafts are stored in Supabase under the visitor's account, visible only to them, and they can delete it all from their account page. Add a privacy policy page before launch that says this plainly.
 
 ## Content still to do before launch
 

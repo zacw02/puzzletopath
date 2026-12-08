@@ -33,6 +33,7 @@ const mapLink = d.address ? `https://www.google.com/maps/search/?api=1&query=${e
     <p class="acts">
       {d.link && <a class="btn p" href={d.link}>Details and sign-up</a>}
       <a class="btn" href={`/events/${e.id}.ics`} download>Add to calendar</a>
+      <button class="btn save" type="button" data-save={e.id} aria-pressed="false">Save</button>
     </p>
   </div>
 </article>
@@ -42,6 +43,29 @@ const mapLink = d.address ? `https://www.google.com/maps/search/?api=1&query=${e
   import { today } from '../scripts/util';
   const t = today();
   document.querySelectorAll<HTMLElement>('.ev').forEach(el => { if (el.dataset.last! < t) el.hidden = true; });
+
+  // "Save" buttons: saved events live in the visitor's account. Signed-out visitors are sent to sign in.
+  import { supabase, currentUser, signInUrl } from '../scripts/supabase';
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
+  const mark = (b: HTMLButtonElement, on: boolean) => { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Saved' : 'Save'; };
+  (async () => {
+    if (!supabase || !buttons.length) { buttons.forEach(b => (b.hidden = true)); return; }
+    const user = await currentUser();
+    if (user) {
+      const { data } = await supabase.from('saved_events').select('event_id');
+      const ids = new Set((data ?? []).map(r => r.event_id));
+      buttons.forEach(b => mark(b, ids.has(b.dataset.save!)));
+    }
+    buttons.forEach(b => b.addEventListener('click', async () => {
+      if (!user) { location.href = signInUrl(); return; }
+      const on = b.getAttribute('aria-pressed') !== 'true'; b.disabled = true;
+      const { error } = on
+        ? await supabase!.from('saved_events').insert({ event_id: b.dataset.save })
+        : await supabase!.from('saved_events').delete().eq('event_id', b.dataset.save!);
+      b.disabled = false;
+      if (!error) mark(b, on);
+    }));
+  })();
 </script>
 
 <style>

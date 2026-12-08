@@ -1,0 +1,210 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { whenLabel } from '../../lib/events';
+
+// Titles and dates for saved events, so the account page can list them without another request.
+const events = Object.fromEntries((await getCollection('events')).map(e => [e.id, { t: e.data.title, w: whenLabel(e), c: e.data.city }]));
+---
+<Base title="Your account" description="Sign in to save your waitlists, events and letter drafts.">
+  <section class="band">
+    <div class="wrap">
+      <p class="note" id="loading">Loading…</p>
+      <p class="msg" id="msg" role="status" hidden></p>
+
+      <!-- Signed out -->
+      <div id="out" class="auth" hidden>
+        <div>
+          <h1 id="authTitle">Sign in</h1>
+          <p class="lede">Your account keeps your waitlist tracker, saved events and letter drafts in one place, on any device. Only you can see them.</p>
+          <button class="btn google" id="google" type="button">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+            Continue with Google
+          </button>
+          <p class="or"><span>or use email</span></p>
+          <form id="form" novalidate>
+            <label class="f">Email<input id="email" type="email" autocomplete="email" required /></label>
+            <label class="f" id="pwWrap">Password<input id="pw" type="password" autocomplete="current-password" minlength="8" required /></label>
+            <!-- Honeypot: hidden from people, bots tend to fill it in. -->
+            <label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off" /></label>
+            <button class="btn p" id="submit" type="submit">Sign in</button>
+          </form>
+          <p class="switch">
+            <button type="button" class="link" id="toSignup">New here? Create an account</button>
+            <button type="button" class="link" id="toForgot">Forgot your password?</button>
+          </p>
+        </div>
+        <aside class="why">
+          <h3>What you can save</h3>
+          <ul>
+            <li><b>Waitlist tracker:</b> every provider you've called, with follow-up reminders.</li>
+            <li><b>Saved events:</b> keep the ones you want to go to in one list.</li>
+            <li><b>Letter drafts:</b> pick up an IEP request or insurance appeal where you left off.</li>
+          </ul>
+          <p class="note">We never sell or share your information. You can delete everything you've saved at any time.</p>
+        </aside>
+      </div>
+
+      <!-- Signed in -->
+      <div id="in" hidden>
+        <div class="head">
+          <div><h1>Your account</h1><p class="note" id="who"></p></div>
+          <button class="btn" id="signout" type="button">Sign out</button>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Waitlists</h3><div id="wl"></div><a class="btn" href="/tools/waitlist">Open waitlist tracker</a></div>
+          <div class="card"><h3>Saved events</h3><div id="ev"></div><a class="btn" href="/events">Browse events</a></div>
+          <div class="card"><h3>Letter drafts</h3><div id="ld"></div><a class="btn" href="/tools/letters">Open letter templates</a></div>
+        </div>
+        <details class="danger">
+          <summary>Delete my saved information</summary>
+          <p>This permanently deletes your waitlists, saved events and letter drafts. To close your account entirely, email us and we'll remove it.</p>
+          <button class="btn" id="wipe" type="button">Delete everything I've saved</button>
+          <p class="note" id="wipeMsg" role="status"></p>
+        </details>
+      </div>
+
+      <p class="msg warn" id="nocfg" hidden>Accounts aren't switched on for this copy of the site yet.</p>
+    </div>
+  </section>
+  <script id="evdata" type="application/json" set:html={JSON.stringify(events)} />
+</Base>
+
+<script>
+  import { supabase, safeNext } from '../../scripts/supabase';
+  import { esc, fmtDate } from '../../scripts/util';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const EV: Record<string, { t: string; w: string; c: string }> = JSON.parse($('evdata').textContent || '{}');
+  const params = new URLSearchParams(location.search);
+  const next = safeNext(params.get('next'));
+  type Mode = 'signin' | 'signup' | 'forgot';
+  let mode: Mode = params.get('mode') === 'signup' ? 'signup' : 'signin';
+  const opened = Date.now();
+
+  const say = (text: string, kind: 'ok' | 'warn' = 'ok') => { const m = $('msg'); m.textContent = text; m.className = 'msg ' + kind; m.hidden = !text; };
+
+  function setMode(m: Mode) {
+    mode = m;
+    $('authTitle').textContent = m === 'signup' ? 'Create your account' : m === 'forgot' ? 'Reset your password' : 'Sign in';
+    $('submit').textContent = m === 'signup' ? 'Create account' : m === 'forgot' ? 'Email me a reset link' : 'Sign in';
+    $('pwWrap').hidden = m === 'forgot';
+    $<HTMLInputElement>('pw').autocomplete = m === 'signup' ? 'new-password' : 'current-password';
+    $('toSignup').textContent = m === 'signin' ? 'New here? Create an account' : 'Already have an account? Sign in';
+    $('toForgot').hidden = m !== 'signin';
+    say('');
+  }
+
+  async function showSignedIn(email: string) {
+    if (next !== '/account') { location.replace(next); return; }
+    $('out').hidden = true; $('in').hidden = false; $('who').textContent = 'Signed in as ' + email;
+    const sb = supabase!;
+    const [w, e, l] = await Promise.all([
+      sb.from('waitlists').select('provider,status,follow_up').order('created_at'),
+      sb.from('saved_events').select('event_id'),
+      sb.from('letter_drafts').select('template,updated_at'),
+    ]);
+    const waiting = (w.data ?? []).filter(x => x.status === 'Waiting');
+    $('wl').innerHTML = w.data?.length
+      ? `<p>${w.data.length} provider${w.data.length === 1 ? '' : 's'} tracked, ${waiting.length} still waiting.</p>`
+      : '<p class="note">Nothing tracked yet.</p>';
+    const saved = (e.data ?? []).map(x => EV[x.event_id] ? { id: x.event_id, ...EV[x.event_id] } : null).filter(Boolean) as { id: string; t: string; w: string; c: string }[];
+    $('ev').innerHTML = saved.length
+      ? '<ul class="mini">' + saved.map(x => `<li><b>${esc(x.t)}</b><br><span class="note">${esc(x.w)} · ${esc(x.c)}</span></li>`).join('') + '</ul>'
+      : '<p class="note">No saved events yet.</p>';
+    const names: Record<string, string> = { iep: 'IEP evaluation request', ins: 'Insurance appeal', ddd: 'DDD call script' };
+    $('ld').innerHTML = l.data?.length
+      ? '<ul class="mini">' + l.data.map(x => `<li><a href="/tools/letters#${esc(x.template)}">${esc(names[x.template] ?? x.template)}</a><br><span class="note">Saved ${esc(fmtDate(String(x.updated_at).slice(0, 10)))}</span></li>`).join('') + '</ul>'
+      : '<p class="note">No drafts yet.</p>';
+  }
+
+  async function init() {
+    $('loading').hidden = true;
+    if (!supabase) { $('nocfg').hidden = false; return; }
+    const hashErr = new URLSearchParams(location.hash.slice(1)).get('error_description');
+    if (hashErr) say(hashErr, 'warn');
+    const { data } = await supabase.auth.getSession();
+    if (data.session) return showSignedIn(data.session.user.email ?? '');
+    $('out').hidden = false; setMode(mode);
+    if (params.get('confirmed')) say('Email confirmed. You can sign in now.');
+  }
+
+  $('toSignup').addEventListener('click', () => setMode(mode === 'signin' ? 'signup' : 'signin'));
+  $('toForgot').addEventListener('click', () => setMode('forgot'));
+
+  $('google').addEventListener('click', async () => {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/account?next=${encodeURIComponent(next)}` } });
+    if (error) say(error.message, 'warn');
+  });
+
+  $('form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!supabase) return;
+    // Bot checks: the hidden field must stay empty, and real people take a moment to fill in the form.
+    if ($<HTMLInputElement>('website').value || Date.now() - opened < 2500) { say('Please try again in a moment.', 'warn'); return; }
+    const email = $<HTMLInputElement>('email').value.trim(), pw = $<HTMLInputElement>('pw').value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) { say('Please enter a valid email address.', 'warn'); return; }
+    if (mode !== 'forgot' && pw.length < 8) { say('Passwords need at least 8 characters.', 'warn'); return; }
+    const btn = $<HTMLButtonElement>('submit'); btn.disabled = true;
+    try {
+      if (mode === 'signin') {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password: pw });
+        if (error) say(error.message === 'Email not confirmed' ? 'Please confirm your email first. Check your inbox for the link.' : 'That email and password don\'t match.', 'warn');
+        else return showSignedIn(data.user?.email ?? email);
+      } else if (mode === 'signup') {
+        const { error } = await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: `${location.origin}/account?confirmed=1&next=${encodeURIComponent(next)}` } });
+        if (error) say(error.message, 'warn');
+        else { say('Almost done. We sent a confirmation link to ' + email + '. Open it to finish creating your account.'); $<HTMLFormElement>('form').reset(); }
+      } else {
+        await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/account/reset` });
+        say('If there is an account for ' + email + ', a reset link is on its way.');
+      }
+    } finally { btn.disabled = false; }
+  });
+
+  $('signout').addEventListener('click', async () => { await supabase?.auth.signOut(); location.href = '/account'; });
+
+  $('wipe').addEventListener('click', async () => {
+    if (!supabase) return;
+    const b = $<HTMLButtonElement>('wipe');
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Yes, permanently delete it all'; $('wipeMsg').textContent = 'Press again to confirm.'; return; }
+    b.disabled = true;
+    const { data } = await supabase.auth.getUser();
+    const uid = data.user?.id; if (!uid) return;
+    const results = await Promise.all([
+      supabase.from('waitlists').delete().eq('user_id', uid),
+      supabase.from('saved_events').delete().eq('user_id', uid),
+      supabase.from('letter_drafts').delete().eq('user_id', uid),
+    ]);
+    $('wipeMsg').textContent = results.some(r => r.error) ? 'Something went wrong. Please try again.' : 'Deleted.';
+    b.disabled = false; b.dataset.armed = ''; b.textContent = 'Delete everything I\'ve saved';
+    showSignedIn(data.user?.email ?? '');
+  });
+
+  init();
+</script>
+
+<style>
+  .auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .auth > div { max-width: 460px; }
+  form { display: grid; gap: 14px; }
+  .google { width: 100%; gap: 10px; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 14px; margin: 18px 0; }
+  .or::before, .or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .switch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px; }
+  .link { background: none; border: 0; padding: 8px 0; color: var(--ink); text-decoration: underline; font: 600 15px Nunito, sans-serif; cursor: pointer; min-height: 44px; }
+  .why { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .why ul { padding-left: 1.1em; } .why li { margin: .5em 0; }
+  .msg { border-radius: 12px; padding: 12px 16px; background: var(--sky); max-width: 640px; }
+  .msg.warn { background: var(--warn); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 20px; }
+  .card .btn { margin-top: 8px; }
+  :global(.mini) { list-style: none; padding: 0; margin: 0 0 8px; }
+  :global(.mini li) { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .danger { margin-top: 40px; }
+  .danger summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+  @media (max-width: 800px) { .auth { grid-template-columns: 1fr; } }
+</style>

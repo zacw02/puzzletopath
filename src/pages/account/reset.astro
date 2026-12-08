@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Choose a new password">
+  <section class="band">
+    <div class="wrap" style="max-width:460px">
+      <h1>Choose a new password</h1>
+      <form id="f">
+        <label class="f">New password<input id="pw" type="password" autocomplete="new-password" minlength="8" required /></label>
+        <button class="btn p" type="submit">Save password</button>
+      </form>
+      <p class="note" id="m" role="status"></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { supabase } from '../../scripts/supabase';
+  const m = document.getElementById('m')!;
+  document.getElementById('f')!.addEventListener('submit', async e => {
+    e.preventDefault();
+    const pw = (document.getElementById('pw') as HTMLInputElement).value;
+    if (pw.length < 8) { m.textContent = 'Passwords need at least 8 characters.'; return; }
+    if (!supabase) return;
+    const { error } = await supabase.auth.updateUser({ password: pw });
+    m.textContent = error ? 'That reset link has expired. Request a new one from the sign-in page.' : 'Password saved. Taking you to your account…';
+    if (!error) setTimeout(() => (location.href = '/account'), 1200);
+  });
+</script>
+
+<style>form { display: grid; gap: 14px; margin-top: 16px; }</style>
