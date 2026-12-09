@@ -1290,20 +1290,21 @@
   "lastVerified": "2026-12-07"
  },
  {
-  "name": "Touchstone Health Services: Autism Center of Excellence",
+  "name": "Touchstone Health Services",
   "categories": [
-   "ABA therapy"
+   "ABA therapy",
+   "Family support"
   ],
   "area": "Avondale · Phoenix · Tucson",
   "regions": [
    "phx",
    "tuc"
   ],
-  "description": "",
-  "ages": "3 to 17 years",
-  "insurance": "Ask about your plan",
+  "description": "An AHCCCS behavioral health home and Autism Center of Excellence for children and young adults up to 25. A case manager can help with referrals for a diagnosis, psychiatry and medication, therapies such as ABA, the IEP process and applying for DDD.",
+  "ages": "Birth to 25 (ABA ages 3 to 17)",
+  "insurance": "AHCCCS",
   "phone": "(866) 207-3882",
-  "website": "https://touchstonehs.org",
+  "website": "https://www.touchstonehs.org",
   "source": "Phoenix Children's ABA provider list (Jan 2026)",
   "lastVerified": "2026-12-07"
  },

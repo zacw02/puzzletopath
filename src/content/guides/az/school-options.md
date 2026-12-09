@@ -18,6 +18,19 @@ From age 3, public schools must offer special education to children who qualify,
 
 **ESA-funded homeschool or a mix.** Arizona's ESA lets families use state funds for curriculum, tutoring and therapy outside public school. Taking an ESA means leaving public school, and with it the right to an IEP there.
 
+## What every public school must provide
+
+If your child qualifies for special education, every public school in Arizona has to provide the related services your child needs to benefit from it, at no cost to you. Depending on your child's needs, that can include:
+
+- speech and language therapy
+- occupational therapy
+- physical therapy
+- adapted physical education (APE)
+- vision services
+- hearing services
+
+These get written into the IEP, with how often and where they happen. If you think your child needs one that isn't offered, ask for an evaluation in that area.
+
 ## What your public school district may offer
 
 Every district runs special education a little differently, so call yours and ask what they have. Here's what one East Valley district offers, as an example of what to ask about:

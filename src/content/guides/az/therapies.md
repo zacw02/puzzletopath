@@ -14,6 +14,14 @@ reviewed: 2026-12-07
 - **Developmental and play-based models** such as ESDM or DIR/Floortime build on your child's interests and relationships.
 - **Feeding therapy, physical therapy and parent coaching** help many families too.
 
+## At home or at a clinic?
+
+Many therapies, especially ABA, can happen at home, at a clinic or center, or a mix of both. Neither is better for every child.
+
+- **At home:** your child learns skills where they'll use them, like getting dressed, mealtimes and bedtime. It's easier to fit around naps and preschool, and you see what the therapist is doing. It can feel like a lot of people in your house, and there are fewer chances to practice with other kids.
+- **At a clinic or center:** more space and equipment, other children to practice social skills with, and a team on site. It means driving and set schedules, and skills learned there sometimes take extra work to carry over to home.
+- **A mix:** many families start in one setting and add the other as goals change. Ask any provider whether they offer both.
+
 ## Questions to ask any provider
 
 - What does a typical session look like? Can I watch?
