@@ -59,5 +59,10 @@ See [autism-focused schools and district Child Find contacts](/find-help?cat=Sch
 6. How much time is spent with typically developing peers?
 7. Can I observe a class before deciding?
 8. How do you handle the move to kindergarten?
+9. Will the district provide special education transportation, or would my child ride the regular bus?
+10. Is there a sensory room or quiet space my child can use?
+11. Do you have sensory tools, like noise-canceling headphones, fidgets, weighted vests, chewy necklaces or wiggle seats?
+12. Is there a school nurse (RN) or a health aide on campus? If my child takes medication at school, how is it handled? (Medication needs should be written into the IEP.)
+13. How far is the bathroom from the classroom, and is there someone who can help my child in the bathroom if needed? Some kids still need help after preschool.
 
 Next: get ready with the [IEP meeting guide](/guide/az/iep-meetings).

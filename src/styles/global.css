@@ -72,6 +72,14 @@ tbody tr:hover { background: light-dark(#fafbfc, #161d36); }
 .prose blockquote { margin: 1.8em 0; background: light-dark(#eef7f6, #1a2c3a); border: 1px solid light-dark(#cfe7e5, #24434d); border-left: 6px solid var(--teal); border-radius: 14px; padding: 8px 22px; }
 .prose blockquote p:first-child strong { display: inline-block; font-size: 14px; background: var(--teal); color: #fff; border-radius: 99px; padding: 2px 12px; }
 .prose blockquote ul li::before { background: var(--sun); }
+.prose details { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; background: var(--bg); }
+.prose details[open] { background: var(--card); }
+.prose summary { cursor: pointer; font-weight: 800; padding: 14px 44px 14px 18px; min-height: 44px; list-style: none; position: relative; }
+.prose summary::-webkit-details-marker { display: none; }
+.prose summary::after { content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 8px; background: var(--sky); display: grid; place-items: center; font-size: 18px; line-height: 1; }
+.prose details[open] summary::after { content: '\2212'; background: var(--sun); color: #21334D; }
+.prose details > :not(summary) { padding: 0 18px; margin-top: 0; }
+.prose details > p:last-child { padding-bottom: 14px; }
 
 /* Glossary terms and popover */
 .g { border-bottom: 2px dotted var(--soft); cursor: help; }

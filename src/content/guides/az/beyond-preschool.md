@@ -7,7 +7,7 @@ reviewed: 2026-12-07
 
 ## Ages 4 to 6: moving to kindergarten
 
-- Start planning the year before. Ask the IEP team for a transition meeting.
+- Start planning the year before. The IEP team will hold a transition meeting to plan the move. See [transition meetings](/guide/az/iep-meetings#transition-meetings).
 - Tour the classroom and use photos to make a "my new school" book together.
 - DDD eligibility is reviewed again at age 6, so keep reports current.
 
@@ -25,6 +25,6 @@ reviewed: 2026-12-07
 
 ## Ages 14 to 18: planning for adulthood
 
-- IEPs include transition planning for life after high school.
+- The IEP team holds transition meetings before junior high, high school and life after high school. The IEP must include transition planning by age 16 at the latest.
 - DDD reviews eligibility again at 18.
 - At 18 your child is a legal adult. Learn about guardianship and less restrictive options, such as supported decision-making or a power of attorney, well before then.
