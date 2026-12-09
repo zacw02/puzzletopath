@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { GA_ID } from '../config';
+import { GA_ID, GTM_ID } from '../config';
 
 interface Props { title: string; description?: string; }
 const { title, description = 'A step-by-step guide for families navigating an autism diagnosis: screening, state programs, insurance, therapy and school.' } = Astro.props;
@@ -23,6 +23,16 @@ const current = links.map(([h]) => h).filter(h => !h.includes('#') && (path === 
   <meta name="description" content={description} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="theme-color" content="#FCF7EF" />
+  {GTM_ID && (
+    <script is:inline define:vars={{ GTM_ID }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', GTM_ID);
+    </script>
+  )}
   {GA_ID && (
     <>
       <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
@@ -38,6 +48,9 @@ const current = links.map(([h]) => h).filter(h => !h.includes('#') && (path === 
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
+  {GTM_ID && (
+    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  )}
   <nav class="site">
     <div class="wrap">
       <a class="logo" href="/" aria-label="Puzzle to Path home"><Logo /></a>
